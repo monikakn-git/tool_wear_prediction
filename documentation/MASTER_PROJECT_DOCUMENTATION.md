@@ -295,3 +295,4 @@ $$\text{MAE} = \frac{1}{N}\sum_{i=1}^N |y_i - \hat{y}_i| \quad \text{RMSE} = \sq
 ### Project Repository
 All source code, database migrations, documentation, and launcher scripts are synced with the GitHub repository:
 **[https://github.com/monikakn-git/tool_wear_prediction](https://github.com/monikakn-git/tool_wear_prediction)**
+
