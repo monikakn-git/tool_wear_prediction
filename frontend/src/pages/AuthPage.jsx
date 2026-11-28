@@ -1,25 +1,21 @@
 import React, { useState } from 'react';
-import { 
-  Lock, Mail, User, ArrowRight, Eye, EyeOff, Shield, Wrench
-} from 'lucide-react';
+import { Lock, ArrowUpRight, Sparkles, ChevronDown } from 'lucide-react';
 
 export default function AuthPage({ onLogin }) {
   const [isSignUp, setIsSignUp] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-  const [email, setEmail] = useState('engineer@machining.com');
-  const [password, setPassword] = useState('password123');
+  const [role, setRole] = useState('Vehicle owner');
+  const [username, setUsername] = useState('admin');
+  const [password, setPassword] = useState('••••••••••••••••••••••••••');
   const [fullName, setFullName] = useState('Monika K N');
-  const [role, setRole] = useState('Tooling Engineer');
-  const [rememberMe, setRememberMe] = useState(true);
 
-  // Authentic CNC end mills / precision machining photograph
-  const bgImage = "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=2400&q=85";
+  // Exact dark sleek Porsche / sedan automotive background matching reference photo
+  const bgImage = "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2400&q=85";
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const profile = {
-      name: isSignUp ? fullName : (email.split('@')[0] || 'Tooling Engineer'),
-      email: email,
+      name: isSignUp ? fullName : (username === 'admin' ? 'VEHIX Administrator' : username),
+      email: `${username}@vehix.io`,
       role: role,
       loginTime: new Date().toLocaleTimeString(),
     };
@@ -28,191 +24,168 @@ export default function AuthPage({ onLogin }) {
   };
 
   return (
-    <div className="relative min-h-screen w-full flex items-center justify-center font-sans bg-[#06090e] px-4">
-      {/* Background Tool Photo */}
+    <div className="relative min-h-screen w-full flex items-center justify-between font-sans bg-[#050811] overflow-hidden select-none">
+      {/* Background Car / Tool Photo with authentic dark vignette */}
       <div 
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url(${bgImage})` }}
       />
-      {/* Deep Industrial Tint & Dark Vignette */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#06090e]/85 via-[#0b1120]/90 to-[#06090e]/95 backdrop-blur-[3px]" />
+      {/* Subtle vignette and darkening overlays */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#050811]/70 via-[#070c18]/60 to-[#050811]/90" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#050811] via-transparent to-[#050811]/60" />
 
-      {/* Standalone Translucent Authentication Card */}
-      <div className="relative z-10 w-full max-w-md">
-        <div className="rounded-2xl p-8 backdrop-blur-2xl bg-[#0b1329]/75 border border-cyan-500/20 shadow-2xl shadow-black/90">
-          
-          {/* Header & Logo */}
-          <div className="text-center mb-6">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-cyan-600 to-blue-600 mx-auto flex items-center justify-center shadow-lg shadow-cyan-500/20 mb-3 border border-cyan-400/30">
-              <Wrench className="w-6 h-6 text-white" />
+      {/* Left side brand pill on photo (exact match to reference photo 2) */}
+      <div className="hidden lg:flex flex-col justify-between h-full p-12 z-10 w-1/2 min-h-screen">
+        <div className="pt-24 pl-8">
+          <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#0b1324]/85 backdrop-blur-xl border border-white/10 shadow-2xl">
+            <div className="w-8 h-8 rounded-lg bg-[#0099ff] flex items-center justify-center shadow-lg shadow-sky-500/40 text-white font-black text-base">
+              V
             </div>
-            <h1 className="text-xl font-bold tracking-tight text-white uppercase font-mono">
-              Precision Tool Intelligence
-            </h1>
-            <p className="text-xs text-slate-400 font-mono mt-1">
-              Milling Tool Health & Operational Control
-            </p>
+            <span className="text-white font-extrabold text-base tracking-wider uppercase">
+              VEHIX
+            </span>
+          </div>
+        </div>
+
+        {/* Bottom indicator badge matching reference: "✨ Click photo" */}
+        <div className="pb-8 pl-8">
+          <button 
+            type="button"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0b1324]/75 backdrop-blur-md border border-white/10 text-xs text-slate-300 hover:text-white transition-all shadow-lg cursor-pointer"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-slate-300" />
+            <span>Click photo</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Right side floating glass card (exact match to reference photo 2) */}
+      <div className="w-full lg:w-1/2 p-4 sm:p-8 lg:p-12 z-10 flex justify-center lg:justify-end">
+        <div className="w-full max-w-[440px] rounded-3xl p-8 sm:p-10 backdrop-blur-2xl bg-[#111928]/80 border border-white/10 shadow-2xl shadow-black/80">
+          
+          {/* Top Pill Tag: Cyan lock icon inside square + ACCOUNT ACCESS */}
+          <div className="flex items-center gap-2.5 mb-4">
+            <div className="w-7 h-7 rounded-lg bg-[#0099ff]/15 border border-[#0099ff]/30 flex items-center justify-center text-[#0099ff]">
+              <Lock className="w-3.5 h-3.5 text-[#0099ff]" />
+            </div>
+            <span className="text-xs font-bold tracking-wider uppercase text-[#00a3ff]">
+              ACCOUNT ACCESS
+            </span>
           </div>
 
-          {/* Clean Sign In / Sign Up Switcher */}
-          <div className="flex p-1 rounded-xl bg-slate-900/80 border border-slate-700/60 mb-6">
-            <button
-              type="button"
-              onClick={() => setIsSignUp(false)}
-              className={`flex-1 py-2 text-xs font-mono font-medium rounded-lg transition-all cursor-pointer ${
-                !isSignUp 
-                  ? 'bg-cyan-600 text-white shadow-md shadow-cyan-600/30' 
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              Sign In
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsSignUp(true)}
-              className={`flex-1 py-2 text-xs font-mono font-medium rounded-lg transition-all cursor-pointer ${
-                isSignUp 
-                  ? 'bg-cyan-600 text-white shadow-md shadow-cyan-600/30' 
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              Register
-            </button>
-          </div>
+          {/* Title & Subtitle */}
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            {isSignUp ? 'Create account' : 'Sign in to VEHIX'}
+          </h1>
+          <p className="text-xs text-slate-400 font-normal mt-1.5 mb-6">
+            Enter your account details to continue.
+          </p>
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             {isSignUp && (
-              <div className="space-y-1 text-xs font-mono">
-                <label className="text-slate-300 flex items-center gap-1.5">
-                  <User className="w-3.5 h-3.5 text-cyan-400" />
-                  Full Name
+              <div>
+                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                  Full name
                 </label>
                 <input
                   type="text"
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder="e.g. Monika K N"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors"
+                  placeholder="Monika K N"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#ebf2f8] text-slate-900 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-[#0099ff] transition-all"
                 />
               </div>
             )}
 
-            <div className="space-y-1 text-xs font-mono">
-              <label className="text-slate-300 flex items-center gap-1.5">
-                <Mail className="w-3.5 h-3.5 text-cyan-400" />
-                Workstation Email / ID
-              </label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="engineer@machining.com"
-                className="w-full px-3.5 py-2.5 rounded-lg bg-slate-900/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors"
-              />
-            </div>
-
-            <div className="space-y-1 text-xs font-mono">
-              <label className="text-slate-300 flex items-center justify-between">
-                <span className="flex items-center gap-1.5">
-                  <Lock className="w-3.5 h-3.5 text-cyan-400" />
-                  Password
-                </span>
-                {!isSignUp && (
-                  <button 
-                    type="button" 
-                    onClick={() => alert('Demo password: password123')}
-                    className="text-[11px] text-cyan-400 hover:underline cursor-pointer"
-                  >
-                    Forgot?
-                  </button>
-                )}
+            {/* Role Dropdown */}
+            <div>
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                Role
               </label>
               <div className="relative">
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-slate-900/90 border border-slate-700 text-white pr-10 placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-colors"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+                <select
+                  value={role}
+                  onChange={(e) => setRole(e.target.value)}
+                  className="w-full appearance-none px-4 py-2.5 rounded-xl bg-[#131b2a] border border-white/10 text-white text-sm focus:outline-none focus:border-[#0099ff] transition-all cursor-pointer pr-10"
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
+                  <option value="Vehicle owner">Vehicle owner</option>
+                  <option value="Tooling Engineer">Tooling Engineer</option>
+                  <option value="CNC Operator">CNC Operator</option>
+                  <option value="Fleet Administrator">Fleet Administrator</option>
+                  <option value="Quality Inspector">Quality Inspector</option>
+                </select>
+                <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
             </div>
 
-            <div className="space-y-1 text-xs font-mono">
-              <label className="text-slate-300 flex items-center gap-1.5">
-                <Shield className="w-3.5 h-3.5 text-cyan-400" />
-                Clearance Role
+            {/* Username or Email Input (Clean light pill matching reference image) */}
+            <div>
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                Username or email
               </label>
-              <select
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg bg-slate-900/90 border border-slate-700 text-white focus:outline-none focus:border-cyan-400 transition-colors cursor-pointer"
-              >
-                <option value="Tooling Engineer">Tooling Engineer</option>
-                <option value="CNC Operator">CNC Operator</option>
-                <option value="Quality Metrologist">Quality Metrologist</option>
-                <option value="Academic Examiner">Academic Examiner</option>
-                <option value="Production Supervisor">Production Supervisor</option>
-              </select>
+              <input
+                type="text"
+                required
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="admin"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#ebf2f8] text-slate-900 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-[#0099ff] transition-all shadow-inner"
+              />
             </div>
 
-            <div className="flex items-center justify-between font-mono text-xs text-slate-400 pt-1">
-              <label className="flex items-center gap-2 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                  className="rounded bg-slate-900 border-slate-700 text-cyan-500 focus:ring-0"
-                />
-                <span>Keep session active</span>
+            {/* Password Input (Clean light pill matching reference image) */}
+            <div>
+              <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                Password
               </label>
-              <span className="text-[11px] text-cyan-400">ISO 3685 Standard</span>
+              <input
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="•••••••••••••••••••••••••"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#ebf2f8] text-slate-900 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-[#0099ff] transition-all shadow-inner"
+              />
             </div>
 
+            {/* Submit Button with Top-Right Diagonal Arrow matching Image 2 */}
             <button
               type="submit"
-              className="w-full mt-3 py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-mono text-xs font-semibold tracking-wide uppercase shadow-lg shadow-cyan-600/30 active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center gap-2"
+              className="w-full mt-2 py-3 px-5 rounded-xl bg-[#0099ff] hover:bg-[#0088ee] active:scale-[0.99] text-white font-semibold text-sm shadow-lg shadow-sky-500/30 flex items-center justify-between transition-all cursor-pointer"
             >
-              <span>{isSignUp ? 'Create Profile' : 'Access Workspace'}</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>{isSignUp ? 'Sign up' : 'Sign in'}</span>
+              <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
             </button>
           </form>
 
-          {/* Quick Bypass link */}
-          <div className="mt-5 pt-4 border-t border-slate-800 text-center">
-            <button
-              type="button"
-              onClick={() => {
-                const profile = {
-                  name: 'Monika K N',
-                  email: 'engineer@machining.com',
-                  role: 'Tooling Engineer',
-                  loginTime: new Date().toLocaleTimeString(),
-                };
-                localStorage.setItem('tool_app_user', JSON.stringify(profile));
-                onLogin(profile);
-              }}
-              className="text-xs font-mono text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
-            >
-              Continue directly as <span className="text-cyan-400 underline underline-offset-2">Guest Engineer</span> →
-            </button>
+          {/* Bottom Switcher Link matching reference */}
+          <div className="mt-6 text-center text-xs text-slate-400">
+            {isSignUp ? (
+              <span>
+                Already have an account?{' '}
+                <button
+                  type="button"
+                  onClick={() => setIsSignUp(false)}
+                  className="text-[#00a3ff] font-semibold hover:underline cursor-pointer"
+                >
+                  Sign in
+                </button>
+              </span>
+            ) : (
+              <span>
+                New to VEHIX?{' '}
+                <button
+                  type="button"
+                  onClick={() => setIsSignUp(true)}
+                  className="text-[#00a3ff] font-semibold hover:underline cursor-pointer"
+                >
+                  Create account
+                </button>
+              </span>
+            )}
           </div>
-        </div>
-
-        {/* Minimal Footer */}
-        <div className="mt-4 text-center text-[11px] font-mono text-slate-500">
-          Precision Tool Intelligence System · NASA Ames Benchmark
         </div>
       </div>
     </div>

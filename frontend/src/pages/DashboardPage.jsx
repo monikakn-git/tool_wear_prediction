@@ -1,15 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  Cpu, Wrench, ShieldAlert, Activity, CheckCircle2, 
-  ArrowRight, Search, BarChart3, Clock, Sparkles, Layers,
-  Compass, Eye, PlayCircle, RefreshCw
+  Activity, RefreshCw, ArrowRight, Truck, Calendar, 
+  AlertTriangle, Wrench, Box, FileText, CheckCircle2,
+  Sparkles, Layers, Cpu, ShieldAlert
 } from 'lucide-react';
 import { api } from '../services/api';
 
 export default function DashboardPage({ setActiveTab }) {
   const [stats, setStats] = useState(null);
-  const [health, setHealth] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
+
+  // Exact dark sleek Porsche / luxury sports sedan driving on highway from reference image 1
+  const heroVehicleImage = "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=85";
 
   useEffect(() => {
     loadDashboard();
@@ -18,12 +20,8 @@ export default function DashboardPage({ setActiveTab }) {
   const loadDashboard = async () => {
     setLoading(true);
     try {
-      const [s, h] = await Promise.all([
-        api.getToolStats().catch(() => null),
-        api.getHealth().catch(() => null),
-      ]);
+      const s = await api.getToolStats().catch(() => null);
       setStats(s);
-      setHealth(h);
     } catch (err) {
       console.error(err);
     } finally {
@@ -32,272 +30,205 @@ export default function DashboardPage({ setActiveTab }) {
   };
 
   return (
-    <div className="space-y-8 animate-fadeIn">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-800 pb-6">
+    <div className="space-y-6 animate-fadeIn font-sans pb-10">
+      
+      {/* Header matching Image 1 */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-1">
         <div>
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs mb-2">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-            INDUSTRY 4.0 INTELLIGENT WORKSHOP
+          <div className="flex items-center gap-2.5">
+            <Activity className="w-6 h-6 text-[#0099ff] stroke-[2.5]" />
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              Command Center Overview
+            </h1>
           </div>
-          <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-white">
-            Manufacturing Intelligence Dashboard
-          </h1>
-          <p className="text-sm text-slate-400 font-mono mt-1">
-            Real-time cutting tool inventory, ANN flank wear tracking & operational guidance
+          <p className="text-xs sm:text-sm text-slate-400 font-normal mt-1">
+            Vehicle status, upcoming maintenance, active service work, and inventory levels.
           </p>
         </div>
 
-        <button 
-          onClick={loadDashboard}
-          className="self-start md:self-auto flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 hover:text-white transition-colors cursor-pointer"
-        >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-cyan-400' : ''}`} />
-          Refresh Metrics
-        </button>
-      </div>
-
-      {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-5 backdrop-blur-md">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-mono uppercase">Registered Tools</span>
-            <Wrench className="w-4 h-4 text-cyan-400" />
-          </div>
-          <div className="text-3xl font-bold font-mono text-white">
-            {stats?.total_tools ?? 17}
-          </div>
-          <div className="text-xs text-slate-400 mt-1 font-mono">
-            Across {stats?.categories ? Object.keys(stats.categories).length : 8} tool classes
-          </div>
-        </div>
-
-        <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-5 backdrop-blur-md">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-mono uppercase">NASA Dataset Runs</span>
-            <Activity className="w-4 h-4 text-emerald-400" />
-          </div>
-          <div className="text-3xl font-bold font-mono text-white">
-            167
-          </div>
-          <div className="text-xs text-emerald-400/90 mt-1 font-mono">
-            146 Valid VB Ground-Truth Labels
-          </div>
-        </div>
-
-        <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-5 backdrop-blur-md">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-mono uppercase">Wear Prediction ANN</span>
-            <Cpu className="w-4 h-4 text-blue-400" />
-          </div>
-          <div className="text-3xl font-bold font-mono text-white">
-            Active
-          </div>
-          <div className="text-xs text-slate-400 mt-1 font-mono">
-            Feed-forward MLP regression engine
-          </div>
-        </div>
-
-        <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-5 backdrop-blur-md">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-mono uppercase">ISO 3685 Standard</span>
-            <ShieldAlert className="w-4 h-4 text-amber-400" />
-          </div>
-          <div className="text-3xl font-bold font-mono text-white">
-            0.60 <span className="text-sm font-normal text-slate-400">mm</span>
-          </div>
-          <div className="text-xs text-amber-400/90 mt-1 font-mono">
-            Maximum Flank Wear Failure Limit
-          </div>
-        </div>
-      </div>
-
-      {/* Quick Action Portals */}
-      <div>
-        <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-          <Compass className="w-5 h-5 text-cyan-400" />
-          Operational Portals
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {/* Card 1 */}
-          <div 
-            onClick={() => setActiveTab('identification')}
-            className="group cursor-pointer bg-slate-900/60 hover:bg-slate-800/80 border border-slate-800 hover:border-cyan-500/50 rounded-xl p-5 transition-all"
+        {/* Action Buttons matching Image 1 */}
+        <div className="flex items-center gap-2.5">
+          <button 
+            onClick={loadDashboard}
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0c1424] hover:bg-slate-800 border border-white/10 text-slate-200 text-xs font-semibold cursor-pointer transition-colors"
           >
-            <div className="flex items-center justify-between mb-3">
-              <div className="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-                <Eye className="w-5 h-5" />
-              </div>
-              <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all" />
-            </div>
-            <h3 className="font-semibold text-white group-hover:text-cyan-400 transition-colors">
-              Tool Identification & OCR
-            </h3>
-            <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              Upload tool photographs to classify category, extract manufacturer markings via OCR, and match geometry.
-            </p>
-          </div>
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#0099ff]' : ''}`} />
+            <span>Refresh Data</span>
+          </button>
 
-          {/* Card 2 */}
-          <div 
+          <button 
             onClick={() => setActiveTab('inspection')}
-            className="group cursor-pointer bg-slate-900/60 hover:bg-slate-800/80 border border-slate-800 hover:border-emerald-500/50 rounded-xl p-5 transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0099ff] hover:bg-[#0088ee] text-white text-xs font-semibold shadow-lg shadow-sky-500/25 cursor-pointer transition-all"
           >
-            <div className="flex items-center justify-between mb-3">
-              <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-                <ShieldAlert className="w-5 h-5" />
-              </div>
-              <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all" />
-            </div>
-            <h3 className="font-semibold text-white group-hover:text-emerald-400 transition-colors">
-              Visual Tool Inspection
-            </h3>
-            <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              Edge sharpness detection, surface roughness texture, heat discoloration, and structural crack scanning.
-            </p>
+            <Activity className="w-3.5 h-3.5 stroke-[2.5]" />
+            <span>Maintenance Risk</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Hero Banner Card matching Image 1 */}
+      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#081226] via-[#0b1c3d] to-[#071124] border border-blue-900/30 p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row items-center justify-between min-h-[260px] shadow-2xl">
+        
+        {/* Left Side Copy matching Image 1 */}
+        <div className="relative z-10 max-w-lg space-y-3 text-left">
+          <div className="text-[11px] font-extrabold tracking-widest text-[#f59e0b] uppercase flex items-center gap-1.5">
+            <span>✨</span>
+            <span>YOUR FLEET, IN FOCUS</span>
           </div>
 
-          {/* Card 3 */}
-          <div 
-            onClick={() => setActiveTab('prediction')}
-            className="group cursor-pointer bg-slate-900/60 hover:bg-slate-800/80 border border-slate-800 hover:border-blue-500/50 rounded-xl p-5 transition-all"
-          >
-            <div className="flex items-center justify-between mb-3">
-              <div className="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
-                <Cpu className="w-5 h-5" />
-              </div>
-              <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-blue-400 group-hover:translate-x-1 transition-all" />
-            </div>
-            <h3 className="font-semibold text-white group-hover:text-blue-400 transition-colors">
-              ANN Wear Prediction (VB)
-            </h3>
-            <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              Predict numerical flank wear in millimeters from spindle current, vibration, and acoustic emission signals.
-            </p>
-          </div>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
+            Keep every journey<br className="hidden sm:inline" /> running smoothly.
+          </h2>
 
-          {/* Card 4 */}
-          <div 
-            onClick={() => setActiveTab('tool-life')}
-            className="group cursor-pointer bg-slate-900/60 hover:bg-slate-800/80 border border-slate-800 hover:border-amber-500/50 rounded-xl p-5 transition-all"
-          >
-            <div className="flex items-center justify-between mb-3">
-              <div className="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
-                <Clock className="w-5 h-5" />
-              </div>
-              <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-amber-400 group-hover:translate-x-1 transition-all" />
-            </div>
-            <h3 className="font-semibold text-white group-hover:text-amber-400 transition-colors">
-              Tool Life & RUL Estimation
-            </h3>
-            <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              Degradation curve fitting (exponential / power-law) on NASA sequential cuts to estimate remaining cycles.
-            </p>
-          </div>
+          <p className="text-xs sm:text-sm text-slate-300 font-normal leading-relaxed">
+            See what needs attention and keep your vehicles moving with confidence.
+          </p>
 
-          {/* Card 5 */}
-          <div 
-            onClick={() => setActiveTab('recommendation')}
-            className="group cursor-pointer bg-slate-900/60 hover:bg-slate-800/80 border border-slate-800 hover:border-purple-500/50 rounded-xl p-5 transition-all"
-          >
-            <div className="flex items-center justify-between mb-3">
-              <div className="w-9 h-9 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
-                <Sparkles className="w-5 h-5" />
-              </div>
-              <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-purple-400 group-hover:translate-x-1 transition-all" />
-            </div>
-            <h3 className="font-semibold text-white group-hover:text-purple-400 transition-colors">
-              Machining Recommendations
-            </h3>
-            <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              Deterministic rule engine evaluating operation compatibility, workpiece suitability, and operating limits.
-            </p>
+          <div className="pt-2">
+            <button 
+              onClick={() => setActiveTab('catalogue')}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0b1528] hover:bg-slate-800 border border-white/15 text-white text-xs font-semibold shadow-md transition-all cursor-pointer"
+            >
+              <span>Explore your fleet</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
           </div>
+        </div>
 
-          {/* Card 6 */}
-          <div 
-            onClick={() => setActiveTab('catalogue')}
-            className="group cursor-pointer bg-slate-900/60 hover:bg-slate-800/80 border border-slate-800 hover:border-cyan-500/50 rounded-xl p-5 transition-all"
-          >
-            <div className="flex items-center justify-between mb-3">
-              <div className="w-9 h-9 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-                <Layers className="w-5 h-5" />
-              </div>
-              <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all" />
-            </div>
-            <h3 className="font-semibold text-white group-hover:text-cyan-400 transition-colors">
-              Tool Catalogue & Specifications
-            </h3>
-            <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              Browse pre-seeded tooling inventory, view manufacturer datasheets, speed/feed ranges, and geometry.
-            </p>
+        {/* Right Side Visual & Floating Icon matching Image 1 */}
+        <div className="relative w-full md:w-1/2 h-52 md:h-full flex items-center justify-end mt-4 md:mt-0">
+          <img 
+            src={heroVehicleImage} 
+            alt="Fleet Vehicle Overview" 
+            className="w-full max-w-md h-48 sm:h-56 object-cover object-center rounded-2xl md:rounded-none opacity-90 shadow-2xl"
+          />
+          {/* Subtle gradient overlay to blend into card */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#081226] via-transparent to-transparent hidden md:block" />
+
+          {/* Floating Round Vehicle Badge matching Image 1 */}
+          <div className="absolute bottom-2 right-2 sm:bottom-4 sm:right-4 w-10 h-10 rounded-2xl bg-white shadow-xl flex items-center justify-center text-rose-500">
+            <Truck className="w-5 h-5 text-rose-500" />
           </div>
         </div>
       </div>
 
-      {/* Category Breakdown & System Health */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Tool Categories */}
-        <div className="lg:col-span-2 bg-slate-900/70 border border-slate-800 rounded-xl p-5">
-          <h3 className="font-semibold text-white mb-4 flex items-center gap-2">
-            <Layers className="w-4 h-4 text-cyan-400" />
-            Registered Tool Categories
-          </h3>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {stats?.categories && Object.entries(stats.categories).map(([cat, count]) => (
-              <div key={cat} className="p-3 bg-slate-950/80 border border-slate-800 rounded-lg flex flex-col justify-between">
-                <span className="text-xs text-slate-400 font-mono">{cat}</span>
-                <span className="text-xl font-bold font-mono text-white mt-1">{count} units</span>
-              </div>
-            ))}
+      {/* 6 Metric Cards in 3x2 Grid (Exact layout, typography & labels from Image 1) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        
+        {/* Card 1: REGISTERED FLEET */}
+        <div className="p-6 rounded-2xl bg-[#0a1224]/80 border border-white/10 backdrop-blur-md flex flex-col justify-between hover:border-white/20 transition-all">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+              REGISTERED FLEET
+            </span>
+            <Truck className="w-4 h-4 text-[#0099ff]" />
           </div>
-        </div>
-
-        {/* Engine Status */}
-        <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
-          <div>
-            <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
-              <Activity className="w-4 h-4 text-cyan-400" />
-              System Architecture Status
-            </h3>
-            <div className="space-y-2.5 text-xs font-mono">
-              <div className="flex items-center justify-between p-2 rounded-lg bg-slate-950/80 border border-slate-800">
-                <span className="text-slate-400">Tool Identification CV</span>
-                <span className="text-cyan-400 flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> Ready
-                </span>
-              </div>
-              <div className="flex items-center justify-between p-2 rounded-lg bg-slate-950/80 border border-slate-800">
-                <span className="text-slate-400">Visual Defect Inspection</span>
-                <span className="text-cyan-400 flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> Ready
-                </span>
-              </div>
-              <div className="flex items-center justify-between p-2 rounded-lg bg-slate-950/80 border border-slate-800">
-                <span className="text-slate-400">NASA Flank Wear ANN</span>
-                <span className="text-cyan-400 flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> Ready
-                </span>
-              </div>
-              <div className="flex items-center justify-between p-2 rounded-lg bg-slate-950/80 border border-slate-800">
-                <span className="text-slate-400">Tool Life Degradation</span>
-                <span className="text-cyan-400 flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> Ready
-                </span>
-              </div>
-              <div className="flex items-center justify-between p-2 rounded-lg bg-slate-950/80 border border-slate-800">
-                <span className="text-slate-400">Operation Recommendation</span>
-                <span className="text-cyan-400 flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> Ready
-                </span>
-              </div>
+          <div className="my-3">
+            <div className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              1
             </div>
           </div>
-
-          <div className="mt-4 pt-4 border-t border-slate-800 text-[11px] font-mono text-slate-500">
-            SQLite Database: <span className="text-slate-300">tool_intelligence.db</span>
+          <div className="flex items-center gap-3 text-xs font-semibold">
+            <span className="flex items-center gap-1.5 text-emerald-400">
+              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+              1 Active
+            </span>
+            <span className="text-amber-400">
+              0 In Bay
+            </span>
           </div>
         </div>
+
+        {/* Card 2: DUE FOR SERVICE */}
+        <div className="p-6 rounded-2xl bg-[#0a1224]/80 border border-white/10 backdrop-blur-md flex flex-col justify-between hover:border-white/20 transition-all">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+              DUE FOR SERVICE
+            </span>
+            <Calendar className="w-4 h-4 text-amber-400" />
+          </div>
+          <div className="my-3">
+            <div className="text-3xl sm:text-4xl font-extrabold text-amber-400 tracking-tight">
+              0
+            </div>
+          </div>
+          <div className="text-xs font-semibold text-rose-500">
+            0 Overdue Tasks
+          </div>
+        </div>
+
+        {/* Card 3: HIGH-RISK COMPONENTS */}
+        <div className="p-6 rounded-2xl bg-[#0a1224]/80 border border-white/10 backdrop-blur-md flex flex-col justify-between hover:border-white/20 transition-all">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+              HIGH-RISK COMPONENTS
+            </span>
+            <AlertTriangle className="w-4 h-4 text-rose-500" />
+          </div>
+          <div className="my-3">
+            <div className="text-3xl sm:text-4xl font-extrabold text-rose-500 tracking-tight">
+              0
+            </div>
+          </div>
+          <div className="text-xs text-slate-400 font-medium">
+            Requires inspection intervention
+          </div>
+        </div>
+
+        {/* Card 4: JOBS IN PROGRESS */}
+        <div className="p-6 rounded-2xl bg-[#0a1224]/80 border border-white/10 backdrop-blur-md flex flex-col justify-between hover:border-white/20 transition-all">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+              JOBS IN PROGRESS
+            </span>
+            <Wrench className="w-4 h-4 text-[#0099ff]" />
+          </div>
+          <div className="my-3">
+            <div className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              0
+            </div>
+          </div>
+          <div className="text-xs text-slate-400 font-medium">
+            0 / 0 Mechanics Available
+          </div>
+        </div>
+
+        {/* Card 5: LOW STOCK PARTS */}
+        <div className="p-6 rounded-2xl bg-[#0a1224]/80 border border-white/10 backdrop-blur-md flex flex-col justify-between hover:border-white/20 transition-all">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+              LOW STOCK PARTS
+            </span>
+            <Box className="w-4 h-4 text-[#0099ff]" />
+          </div>
+          <div className="my-3">
+            <div className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              0
+            </div>
+          </div>
+          <div className="text-xs text-slate-400 font-medium">
+            Below reorder threshold
+          </div>
+        </div>
+
+        {/* Card 6: EXPIRING DOCUMENTS */}
+        <div className="p-6 rounded-2xl bg-[#0a1224]/80 border border-white/10 backdrop-blur-md flex flex-col justify-between hover:border-white/20 transition-all">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+              EXPIRING DOCUMENTS
+            </span>
+            <FileText className="w-4 h-4 text-[#0099ff]" />
+          </div>
+          <div className="my-3">
+            <div className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              0
+            </div>
+          </div>
+          <div className="text-xs text-slate-400 font-medium">
+            Next 30 days renewal window
+          </div>
+        </div>
+
       </div>
     </div>
   );
