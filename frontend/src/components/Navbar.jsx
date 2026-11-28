@@ -70,17 +70,17 @@ export default function Navbar({ activeTab, setActiveTab, modelTrained, currentU
             <Sun className="w-4 h-4" />
           </button>
 
-          {/* User Badge Pill matching Image 1 */}
+          {/* User Badge Pill */}
           <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[#0e172a] border border-slate-800 select-none">
             <div className="w-7 h-7 rounded-lg bg-[#0099ff] flex items-center justify-center text-white font-extrabold text-xs shadow-md shadow-sky-500/20">
-              {currentUser?.name ? currentUser.name.charAt(0).toUpperCase() : 'V'}
+              {currentUser?.name ? currentUser.name.charAt(0).toUpperCase() : 'T'}
             </div>
             <div className="text-left hidden sm:block leading-tight">
               <div className="text-xs font-bold text-white tracking-tight">
-                {currentUser?.name || 'VEHIX Administrator'}
+                {currentUser?.name || 'SMARTTOOL Engineer'}
               </div>
               <div className="text-[10px] font-extrabold tracking-wider text-[#00a3ff] uppercase">
-                {currentUser?.role ? currentUser.role.toUpperCase() : 'ADMIN'}
+                {currentUser?.role ? currentUser.role.toUpperCase() : 'TOOLING ADMIN'}
               </div>
             </div>
           </div>
