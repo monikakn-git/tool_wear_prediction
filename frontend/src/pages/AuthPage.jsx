@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Lock, ArrowUpRight, Sparkles, ChevronDown, Wrench } from 'lucide-react';
+import { Lock, ArrowUpRight, ChevronDown } from 'lucide-react';
 
 export default function AuthPage({ onLogin }) {
   const [isSignUp, setIsSignUp] = useState(false);
@@ -24,46 +24,45 @@ export default function AuthPage({ onLogin }) {
   };
 
   return (
-    <div className="relative min-h-screen w-full flex items-center justify-between font-sans bg-[#050811] overflow-hidden select-none">
+    <div className="relative min-h-screen w-full flex flex-col items-center justify-center font-sans bg-[#050811] overflow-hidden select-none p-4 sm:p-6">
       {/* Background Precision CNC Milling Tool Photo with dark vignette */}
       <div 
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url(${bgImage})` }}
       />
-      {/* High-tech dark gradient overlays */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#050811]/80 via-[#070c18]/70 to-[#050811]/92" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#050811] via-transparent to-[#050811]/70" />
+      {/* High-tech dark gradient overlays with subtle blur */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#050811]/85 via-[#070c18]/80 to-[#050811]/95 backdrop-blur-[2px]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-sky-950/20 via-transparent to-[#050811]/90" />
 
-      {/* Left side brand pill on photo */}
-      <div className="hidden lg:flex flex-col justify-between h-full p-12 z-10 w-1/2 min-h-screen">
-        <div className="pt-20 pl-6">
-          <div className="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#0b1324]/85 backdrop-blur-xl border border-white/10 shadow-2xl">
-            <div className="w-8 h-8 rounded-lg bg-[#0099ff] flex items-center justify-center shadow-lg shadow-sky-500/40 text-white font-black text-base">
-              T
-            </div>
-            <div className="flex flex-col leading-tight">
-              <span className="text-white font-extrabold text-sm tracking-wider uppercase">
-                SMARTTOOL
-              </span>
-              <span className="text-[10px] text-sky-400 font-semibold tracking-widest uppercase">
-                WEAR INTELLIGENCE
-              </span>
+      {/* Centered Logo Badge placed at the top of the card */}
+      <div className="relative z-10 mb-6 flex flex-col items-center">
+        <div className="inline-flex items-center gap-3.5 px-5 py-2.5 rounded-2xl bg-[#0e172a]/90 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/80 hover:border-sky-500/30 transition-all">
+          {/* Custom Precision Milling Cutter Logo */}
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0066cc] via-[#0099ff] to-[#38bdf8] p-0.5 shadow-lg shadow-sky-500/35 flex items-center justify-center">
+            <div className="w-full h-full bg-[#080f1d] rounded-[10px] flex items-center justify-center">
+              <svg viewBox="0 0 28 28" fill="none" className="w-5 h-5 text-[#38bdf8]">
+                {/* 4-Flute End Mill / Carbide Cutter Geometry */}
+                <circle cx="14" cy="14" r="3.2" fill="#00a3ff" />
+                <path d="M14 3v5.5M14 19.5V25M3 14h5.5M19.5 14H25" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                <path d="M6.2 6.2l3.8 3.8M18 18l3.8 3.8M6.2 21.8l3.8-3.8M18 10l3.8-3.8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity="0.8" />
+              </svg>
             </div>
           </div>
-        </div>
 
-        {/* Bottom indicator badge */}
-        <div className="pb-8 pl-6">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0b1324]/80 backdrop-blur-md border border-white/10 text-xs text-slate-300 shadow-lg">
-            <Sparkles className="w-3.5 h-3.5 text-[#0099ff]" />
-            <span>NASA Milling Dataset · ISO 3685 Flank Wear Standard</span>
+          <div className="flex flex-col text-left leading-tight">
+            <span className="text-white font-extrabold text-sm tracking-wider uppercase">
+              SMARTTOOL
+            </span>
+            <span className="text-[10px] text-sky-400 font-bold tracking-widest uppercase">
+              WEAR INTELLIGENCE
+            </span>
           </div>
         </div>
       </div>
 
-      {/* Right side floating glass card */}
-      <div className="w-full lg:w-1/2 p-4 sm:p-8 lg:p-12 z-10 flex justify-center lg:justify-end">
-        <div className="w-full max-w-[440px] rounded-3xl p-8 sm:p-10 backdrop-blur-2xl bg-[#111928]/85 border border-white/10 shadow-2xl shadow-black/80">
+      {/* Centered Floating Glass Card */}
+      <div className="relative z-10 w-full max-w-[440px]">
+        <div className="w-full rounded-3xl p-8 sm:p-10 backdrop-blur-2xl bg-[#111928]/85 border border-white/10 shadow-2xl shadow-black/90">
           
           {/* Top Pill Tag: Cyan lock icon inside square + ACCOUNT ACCESS */}
           <div className="flex items-center gap-2.5 mb-4">
@@ -122,7 +121,7 @@ export default function AuthPage({ onLogin }) {
               </div>
             </div>
 
-            {/* Username or Email Input (Clean light pill matching reference theme) */}
+            {/* Username or Email Input */}
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1.5">
                 Username or email
@@ -137,7 +136,7 @@ export default function AuthPage({ onLogin }) {
               />
             </div>
 
-            {/* Password Input (Clean light pill matching reference theme) */}
+            {/* Password Input */}
             <div>
               <label className="block text-xs font-medium text-slate-300 mb-1.5">
                 Password
