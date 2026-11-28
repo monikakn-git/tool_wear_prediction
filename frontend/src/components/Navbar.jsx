@@ -3,7 +3,7 @@ import {
   Cpu, Database, Sliders, GitBranch, PlayCircle, 
   BarChart3, Gauge, FileText, Activity, Eye, ShieldAlert,
   Clock, Sparkles, Layers, LayoutDashboard, LogOut, User,
-  ChevronDown, ShieldCheck
+  ChevronDown, ShieldCheck, Wrench
 } from 'lucide-react';
 
 export default function Navbar({ activeTab, setActiveTab, modelTrained, currentUser, onLogout }) {
@@ -24,28 +24,28 @@ export default function Navbar({ activeTab, setActiveTab, modelTrained, currentU
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-[#0d1117]/85 backdrop-blur-xl border-b border-white/10 px-4 lg:px-6 py-2.5 transition-all">
+    <header className="sticky top-0 z-50 bg-[#080d1a]/90 backdrop-blur-xl border-b border-slate-800 px-4 lg:px-6 py-2.5 transition-all">
       <div className="max-w-7xl mx-auto flex flex-col xl:flex-row items-center justify-between gap-3">
         {/* Brand / Logo */}
         <div 
           onClick={() => setActiveTab('dashboard')}
           className="flex items-center gap-2.5 cursor-pointer group shrink-0"
         >
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#e87524] to-[#315a73] flex items-center justify-center shadow-lg shadow-[#e87524]/20 border border-[#e87524]/40">
-            <Cpu className="w-5 h-5 text-white group-hover:rotate-12 transition-transform duration-300" />
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-600 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-600/20 border border-cyan-400/30">
+            <Wrench className="w-5 h-5 text-white group-hover:rotate-12 transition-transform duration-300" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-bold text-base tracking-wider text-[#f4f5f3]">
-                SMART<span className="text-[#e87524]">TOOL</span><span className="text-cyan-400">.AI</span>
+              <span className="font-bold text-base tracking-wider text-white">
+                PRECISION<span className="text-cyan-400">TOOL</span><span className="text-blue-400">.AI</span>
               </span>
-              <span className="text-[9px] uppercase font-mono px-1.5 py-0.5 rounded bg-white/5 text-[#adb5bd] border border-white/10">
-                v2.0 INDUSTRY 4.0
+              <span className="text-[9px] uppercase font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                INDUSTRY 4.0
               </span>
             </div>
-            <p className="text-[11px] text-[#73808b] font-mono tracking-tight flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              NASA Milling Wear · CV · OCR · RUL · Expert Systems
+            <p className="text-[11px] text-slate-400 font-mono tracking-tight flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+              NASA Milling Wear · Neural Regression · Computer Vision · ISO 3685
             </p>
           </div>
         </div>
@@ -61,11 +61,11 @@ export default function Navbar({ activeTab, setActiveTab, modelTrained, currentU
                 onClick={() => setActiveTab(item.id)}
                 className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'bg-gradient-to-r from-[#e87524] to-[#d6671a] text-white shadow-lg shadow-[#e87524]/25 font-semibold'
-                    : 'text-[#73808b] hover:text-[#f4f5f3] hover:bg-white/5'
+                    ? 'bg-cyan-600 text-white shadow-md shadow-cyan-600/30 font-semibold'
+                    : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-[#73808b]'}`} />
+                <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-slate-400'}`} />
                 {item.label}
               </button>
             );
@@ -75,12 +75,12 @@ export default function Navbar({ activeTab, setActiveTab, modelTrained, currentU
         {/* Right Section: Model Status & User Profile */}
         <div className="flex items-center gap-3 shrink-0">
           {/* Status Pill */}
-          <div className="hidden xl:flex items-center gap-2 font-mono text-xs text-[#73808b] bg-[#151b22]/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
-            <span className="text-gray-400">Target:</span>
-            <span className="text-[#e87524] font-semibold">VB (mm)</span>
-            <span className="text-white/10">|</span>
-            <span className="text-gray-400">Model:</span>
-            <span className={modelTrained ? 'text-emerald-400 font-semibold' : 'text-amber-400 font-semibold'}>
+          <div className="hidden xl:flex items-center gap-2 font-mono text-xs text-slate-400 bg-slate-900/80 px-3 py-1 rounded-full border border-slate-800">
+            <span className="text-slate-500">Target:</span>
+            <span className="text-cyan-400 font-semibold">VB (mm)</span>
+            <span className="text-slate-700">|</span>
+            <span className="text-slate-500">Model:</span>
+            <span className={modelTrained ? 'text-emerald-400 font-semibold' : 'text-cyan-400 font-semibold'}>
               {modelTrained ? 'ONLINE' : 'READY'}
             </span>
           </div>
@@ -90,48 +90,48 @@ export default function Navbar({ activeTab, setActiveTab, modelTrained, currentU
             <div className="relative">
               <div 
                 onClick={() => setShowProfileMenu(!showProfileMenu)}
-                className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#151b22]/90 hover:bg-[#1f2937] border border-white/10 cursor-pointer transition-all select-none"
+                className="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700 cursor-pointer transition-all select-none"
               >
-                <div className="w-6 h-6 rounded-md bg-[#e87524]/20 border border-[#e87524]/40 flex items-center justify-center text-[#e87524] text-xs font-bold font-mono">
+                <div className="w-6 h-6 rounded-md bg-cyan-600/20 border border-cyan-400/40 flex items-center justify-center text-cyan-400 text-xs font-bold font-mono">
                   {currentUser.name ? currentUser.name.charAt(0).toUpperCase() : 'U'}
                 </div>
                 <div className="text-left hidden sm:block">
                   <div className="text-xs font-semibold text-white truncate max-w-[120px] leading-tight">
                     {currentUser.name}
                   </div>
-                  <div className="text-[10px] text-[#73808b] font-mono leading-none">
+                  <div className="text-[10px] text-slate-400 font-mono leading-none">
                     {currentUser.role}
                   </div>
                 </div>
-                <ChevronDown className="w-3.5 h-3.5 text-[#73808b]" />
+                <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
               </div>
 
               {/* Profile Dropdown */}
               {showProfileMenu && (
-                <div className="absolute right-0 mt-2 w-56 rounded-xl bg-[#151b22]/95 backdrop-blur-2xl border border-white/10 shadow-2xl p-2 z-50 font-mono text-xs animate-fadeIn">
-                  <div className="px-3 py-2 border-b border-white/10">
-                    <span className="text-[#73808b] text-[10px] block uppercase">Active Operator</span>
+                <div className="absolute right-0 mt-2 w-56 rounded-xl bg-slate-900/95 backdrop-blur-2xl border border-slate-700 shadow-2xl p-2 z-50 font-mono text-xs">
+                  <div className="px-3 py-2 border-b border-slate-800">
+                    <span className="text-slate-500 text-[10px] block uppercase">Active Profile</span>
                     <span className="text-white font-bold block truncate">{currentUser.name}</span>
-                    <span className="text-[#e87524] text-[11px] block">{currentUser.role}</span>
+                    <span className="text-cyan-400 text-[11px] block">{currentUser.role}</span>
                   </div>
 
-                  <div className="p-2 space-y-1 text-[#adb5bd] text-[11px]">
-                    <div className="flex items-center gap-2 py-1 px-2 rounded hover:bg-white/5">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>Clearance: Level 4 CNC</span>
+                  <div className="p-2 space-y-1 text-slate-300 text-[11px]">
+                    <div className="flex items-center gap-2 py-1 px-2 rounded hover:bg-slate-800">
+                      <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
+                      <span>Clearance: ISO 3685 Metrology</span>
                     </div>
                   </div>
 
-                  <div className="pt-1 border-t border-white/10">
+                  <div className="pt-1 border-t border-slate-800">
                     <button
                       onClick={() => {
                         setShowProfileMenu(false);
                         onLogout();
                       }}
-                      className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-red-400 hover:bg-red-500/10 transition-colors text-xs font-semibold cursor-pointer"
+                      className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-rose-400 hover:bg-rose-500/10 transition-colors text-xs font-semibold cursor-pointer"
                     >
                       <LogOut className="w-3.5 h-3.5" />
-                      <span>Switch Operator / Sign Out</span>
+                      <span>Sign Out / Switch</span>
                     </button>
                   </div>
                 </div>

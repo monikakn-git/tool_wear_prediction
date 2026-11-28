@@ -97,23 +97,23 @@ export default function ToolCataloguePage() {
   return (
     <div className="space-y-8 animate-fadeIn">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-[#202a33] pb-6">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-800 pb-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#e87524]/10 border border-[#e87524]/30 text-[#e87524] font-mono text-xs mb-2">
-            <span className="w-2 h-2 rounded-full bg-[#e87524] animate-pulse"></span>
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs mb-2">
+            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
             MODULE 1 & 4 · PHYSICAL INVENTORY
           </div>
-          <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-[#f4f5f3]">
+          <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-white">
             Cutting Tool Catalogue & Engineering Specifications
           </h1>
-          <p className="text-sm text-[#73808b] font-mono mt-1">
+          <p className="text-sm text-slate-400 font-mono mt-1">
             Browse verified cutting tool geometries, manufacturer tolerances, and operational speed/feed boundaries
           </p>
         </div>
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="self-start md:self-auto flex items-center gap-2 px-4 py-2.5 rounded bg-[#e87524] hover:bg-[#d6671a] text-white font-mono text-xs font-semibold shadow-lg shadow-[#e87524]/20 cursor-pointer transition-all"
+          className="self-start md:self-auto flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-mono text-xs font-semibold shadow-lg shadow-cyan-600/25 cursor-pointer transition-all"
         >
           <Plus className="w-4 h-4" />
           Register New Tool
@@ -123,20 +123,20 @@ export default function ToolCataloguePage() {
       {/* Filter and Search Bar */}
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-[#73808b] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search by model, manufacturer, category..."
             value={searchQuery}
             onChange={handleSearch}
-            className="w-full bg-[#151b22] border border-[#202a33] rounded-lg pl-10 pr-4 py-2 text-xs text-[#f4f5f3] font-mono focus:outline-none focus:border-[#e87524]"
+            className="w-full bg-slate-900/80 border border-slate-700 rounded-xl pl-10 pr-4 py-2 text-xs text-white font-mono placeholder-slate-500 focus:outline-none focus:border-cyan-400"
           />
         </div>
 
         <select
           value={selectedCategory}
           onChange={(e) => setSelectedCategory(e.target.value)}
-          className="bg-[#151b22] border border-[#202a33] rounded-lg px-3 py-2 text-xs text-[#f4f5f3] font-mono focus:outline-none focus:border-[#e87524]"
+          className="bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-cyan-400 cursor-pointer"
         >
           <option value="">All Categories</option>
           {Object.keys(categories).map((cat) => (
@@ -147,7 +147,7 @@ export default function ToolCataloguePage() {
         <select
           value={selectedMaterial}
           onChange={(e) => setSelectedMaterial(e.target.value)}
-          className="bg-[#151b22] border border-[#202a33] rounded-lg px-3 py-2 text-xs text-[#f4f5f3] font-mono focus:outline-none focus:border-[#e87524]"
+          className="bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-cyan-400 cursor-pointer"
         >
           <option value="">All Substrates</option>
           <option value="Solid Carbide">Solid Carbide</option>
@@ -161,8 +161,8 @@ export default function ToolCataloguePage() {
 
       {/* Tools Grid */}
       {loading ? (
-        <div className="flex items-center justify-center p-16 text-[#73808b] font-mono text-xs">
-          <RefreshCw className="w-5 h-5 animate-spin mr-2 text-[#e87524]" />
+        <div className="flex items-center justify-center p-16 text-slate-400 font-mono text-xs">
+          <RefreshCw className="w-5 h-5 animate-spin mr-2 text-cyan-400" />
           Loading cutting tool specifications...
         </div>
       ) : (
@@ -170,49 +170,49 @@ export default function ToolCataloguePage() {
           {tools.map((t) => (
             <div 
               key={t.id} 
-              className="bg-[#151b22] border border-[#202a33] hover:border-[#315a73] rounded-lg p-5 flex flex-col justify-between transition-all"
+              className="bg-slate-900/70 border border-slate-800 hover:border-cyan-500/40 rounded-xl p-5 flex flex-col justify-between transition-all backdrop-blur-md"
             >
               <div>
-                <div className="flex items-center justify-between text-xs font-mono text-[#73808b] mb-2">
-                  <span className="px-2 py-0.5 rounded bg-[#0d1117] border border-[#202a33] text-[#e87524]">
+                <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+                  <span className="px-2 py-0.5 rounded bg-slate-950/80 border border-slate-700 text-cyan-400 font-semibold">
                     {t.category}
                   </span>
                   <span>#{t.id}</span>
                 </div>
 
-                <h3 className="font-bold text-base text-[#f4f5f3] tracking-tight">
-                  {t.manufacturer} · <span className="font-mono text-sm text-[#f4f5f3]">{t.model_number || 'Standard Series'}</span>
+                <h3 className="font-bold text-base text-white tracking-tight">
+                  {t.manufacturer} · <span className="font-mono text-sm text-slate-300">{t.model_number || 'Standard Series'}</span>
                 </h3>
 
                 <div className="mt-3 grid grid-cols-2 gap-2 text-xs font-mono">
-                  <div className="p-2 rounded bg-[#0d1117] border border-[#202a33]">
-                    <span className="text-[#73808b] block text-[10px]">Diameter</span>
-                    <span className="text-[#f4f5f3] font-semibold">{t.diameter_mm ? `${t.diameter_mm} mm` : 'N/A'}</span>
+                  <div className="p-2 rounded-lg bg-slate-950/70 border border-slate-800">
+                    <span className="text-slate-500 block text-[10px]">Diameter</span>
+                    <span className="text-white font-semibold">{t.diameter_mm ? `${t.diameter_mm} mm` : 'N/A'}</span>
                   </div>
-                  <div className="p-2 rounded bg-[#0d1117] border border-[#202a33]">
-                    <span className="text-[#73808b] block text-[10px]">Substrate</span>
-                    <span className="text-[#f4f5f3] truncate font-semibold">{t.tool_material}</span>
+                  <div className="p-2 rounded-lg bg-slate-950/70 border border-slate-800">
+                    <span className="text-slate-500 block text-[10px]">Substrate</span>
+                    <span className="text-white truncate font-semibold">{t.tool_material}</span>
                   </div>
-                  <div className="p-2 rounded bg-[#0d1117] border border-[#202a33]">
-                    <span className="text-[#73808b] block text-[10px]">Coating</span>
+                  <div className="p-2 rounded-lg bg-slate-950/70 border border-slate-800">
+                    <span className="text-slate-500 block text-[10px]">Coating</span>
                     <span className="text-cyan-400 font-semibold">{t.coating}</span>
                   </div>
-                  <div className="p-2 rounded bg-[#0d1117] border border-[#202a33]">
-                    <span className="text-[#73808b] block text-[10px]">Flute Count</span>
-                    <span className="text-[#f4f5f3] font-semibold">{t.num_flutes ? `${t.num_flutes}Z` : '0 (Insert)'}</span>
+                  <div className="p-2 rounded-lg bg-slate-950/70 border border-slate-800">
+                    <span className="text-slate-500 block text-[10px]">Flute Count</span>
+                    <span className="text-white font-semibold">{t.num_flutes ? `${t.num_flutes}Z` : '0 (Insert)'}</span>
                   </div>
                 </div>
 
-                <div className="mt-3 text-xs font-mono text-[#73808b]">
+                <div className="mt-3 text-xs font-mono text-slate-400">
                   <span>Rec. Speed: </span>
-                  <span className="text-[#f4f5f3]">{t.speed_range_min} - {t.speed_range_max} m/min</span>
+                  <span className="text-white">{t.speed_range_min} - {t.speed_range_max} m/min</span>
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-[#202a33] flex items-center justify-between">
+              <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
                 <button
                   onClick={() => handleViewDetail(t.id)}
-                  className="text-xs font-mono text-[#e87524] hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1 cursor-pointer transition-colors"
                 >
                   <Info className="w-3.5 h-3.5" />
                   View Engineering Data
@@ -225,18 +225,18 @@ export default function ToolCataloguePage() {
 
       {/* Tool Detail Modal */}
       {activeToolDetail && (
-        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4 backdrop-blur-xs">
-          <div className="bg-[#151b22] border border-[#202a33] rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-6">
-            <div className="flex items-center justify-between pb-4 border-b border-[#202a33]">
+        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 backdrop-blur-md">
+          <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-6 shadow-2xl">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-800">
               <div>
-                <span className="text-xs font-mono text-[#e87524]">{activeToolDetail.tool.category}</span>
-                <h2 className="text-xl font-bold text-[#f4f5f3]">
+                <span className="text-xs font-mono text-cyan-400">{activeToolDetail.tool.category}</span>
+                <h2 className="text-xl font-bold text-white">
                   {activeToolDetail.tool.manufacturer} · {activeToolDetail.tool.model_number}
                 </h2>
               </div>
               <button 
                 onClick={() => setActiveToolDetail(null)}
-                className="text-[#73808b] hover:text-[#f4f5f3]"
+                className="text-slate-400 hover:text-white"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -244,38 +244,38 @@ export default function ToolCataloguePage() {
 
             {/* Geometry Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
-              <div className="p-3 bg-[#0d1117] rounded border border-[#202a33]">
-                <span className="text-[#73808b] block text-[10px]">Diameter</span>
-                <span className="text-[#f4f5f3] font-bold text-sm">{activeToolDetail.tool.diameter_mm} mm</span>
+              <div className="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                <span className="text-slate-500 block text-[10px]">Diameter</span>
+                <span className="text-white font-bold text-sm">{activeToolDetail.tool.diameter_mm} mm</span>
               </div>
-              <div className="p-3 bg-[#0d1117] rounded border border-[#202a33]">
-                <span className="text-[#73808b] block text-[10px]">Shank Dia</span>
-                <span className="text-[#f4f5f3] font-bold text-sm">{activeToolDetail.tool.shank_diameter_mm} mm</span>
+              <div className="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                <span className="text-slate-500 block text-[10px]">Shank Dia</span>
+                <span className="text-white font-bold text-sm">{activeToolDetail.tool.shank_diameter_mm} mm</span>
               </div>
-              <div className="p-3 bg-[#0d1117] rounded border border-[#202a33]">
-                <span className="text-[#73808b] block text-[10px]">Flute Count</span>
-                <span className="text-[#f4f5f3] font-bold text-sm">{activeToolDetail.tool.num_flutes} Flutes</span>
+              <div className="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                <span className="text-slate-500 block text-[10px]">Flute Count</span>
+                <span className="text-white font-bold text-sm">{activeToolDetail.tool.num_flutes} Flutes</span>
               </div>
-              <div className="p-3 bg-[#0d1117] rounded border border-[#202a33]">
-                <span className="text-[#73808b] block text-[10px]">Helix Angle</span>
-                <span className="text-[#f4f5f3] font-bold text-sm">{activeToolDetail.tool.helix_angle}°</span>
+              <div className="p-3 bg-slate-950 rounded-lg border border-slate-800">
+                <span className="text-slate-500 block text-[10px]">Helix Angle</span>
+                <span className="text-white font-bold text-sm">{activeToolDetail.tool.helix_angle}°</span>
               </div>
             </div>
 
             {/* Compatible Operations */}
             <div>
-              <h3 className="text-sm font-semibold text-[#f4f5f3] mb-2 font-mono">Machining Operation Suitability</h3>
+              <h3 className="text-sm font-semibold text-white mb-2 font-mono">Machining Operation Suitability</h3>
               <div className="space-y-2">
                 {activeToolDetail.compatible_operations?.map((op, idx) => (
-                  <div key={idx} className="p-2.5 rounded bg-[#0d1117] border border-[#202a33] text-xs font-mono flex items-start justify-between gap-3">
+                  <div key={idx} className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono flex items-start justify-between gap-3">
                     <div>
-                      <span className="text-[#f4f5f3] font-semibold">{op.operation}</span>
-                      <p className="text-[#73808b] text-[11px] mt-0.5">{op.reason}</p>
+                      <span className="text-white font-semibold">{op.operation}</span>
+                      <p className="text-slate-400 text-[11px] mt-0.5">{op.reason}</p>
                     </div>
                     <span className={`px-2 py-0.5 rounded text-[10px] shrink-0 font-semibold ${
                       op.suitability === 'suitable' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' :
                       op.suitability === 'conditional' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/30' :
-                      'bg-red-500/10 text-red-400 border border-red-500/30'
+                      'bg-rose-500/10 text-rose-400 border border-rose-500/30'
                     }`}>
                       {op.suitability.toUpperCase()}
                     </span>
@@ -286,17 +286,17 @@ export default function ToolCataloguePage() {
 
             {/* Material Compatibility */}
             <div>
-              <h3 className="text-sm font-semibold text-[#f4f5f3] mb-2 font-mono">Workpiece Material Compatibility</h3>
+              <h3 className="text-sm font-semibold text-white mb-2 font-mono">Workpiece Material Compatibility</h3>
               <div className="space-y-2 max-h-48 overflow-y-auto">
                 {activeToolDetail.material_compatibility?.map((m, idx) => (
-                  <div key={idx} className="p-2.5 rounded bg-[#0d1117] border border-[#202a33] text-xs font-mono flex items-center justify-between">
+                  <div key={idx} className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-mono flex items-center justify-between">
                     <div>
-                      <span className="text-[#f4f5f3]">{m.workpiece_material}</span>
-                      <span className="text-[#73808b] text-[11px] block">{m.notes}</span>
+                      <span className="text-white">{m.workpiece_material}</span>
+                      <span className="text-slate-400 text-[11px] block">{m.notes}</span>
                     </div>
                     <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
                       m.suitability === 'suitable' ? 'text-emerald-400' :
-                      m.suitability === 'conditional' ? 'text-amber-400' : 'text-red-400'
+                      m.suitability === 'conditional' ? 'text-amber-400' : 'text-rose-400'
                     }`}>
                       {m.suitability.toUpperCase()}
                     </span>
@@ -310,68 +310,68 @@ export default function ToolCataloguePage() {
 
       {/* Add Tool Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4 backdrop-blur-xs">
-          <form onSubmit={handleCreateTool} className="bg-[#151b22] border border-[#202a33] rounded-lg max-w-lg w-full p-6 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#202a33]">
-              <h2 className="text-lg font-bold text-[#f4f5f3]">Register Cutting Tool</h2>
-              <button type="button" onClick={() => setShowAddModal(false)} className="text-[#73808b] hover:text-[#f4f5f3]">
+        <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 backdrop-blur-md">
+          <form onSubmit={handleCreateTool} className="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+              <h2 className="text-lg font-bold text-white">Register Cutting Tool</h2>
+              <button type="button" onClick={() => setShowAddModal(false)} className="text-slate-400 hover:text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-xs font-mono">
               <div>
-                <label className="text-[#73808b] block mb-1">Category</label>
+                <label className="text-slate-400 block mb-1">Category</label>
                 <select
                   value={newTool.category}
                   onChange={(e) => setNewTool({...newTool, category: e.target.value})}
-                  className="w-full bg-[#0d1117] border border-[#202a33] rounded p-2 text-[#f4f5f3]"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-white"
                 >
                   {Object.keys(categories).map(c => <option key={c} value={c}>{c}</option>)}
                 </select>
               </div>
 
               <div>
-                <label className="text-[#73808b] block mb-1">Manufacturer</label>
+                <label className="text-slate-400 block mb-1">Manufacturer</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Sandvik Coromant"
                   value={newTool.manufacturer}
                   onChange={(e) => setNewTool({...newTool, manufacturer: e.target.value})}
-                  className="w-full bg-[#0d1117] border border-[#202a33] rounded p-2 text-[#f4f5f3]"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-white"
                 />
               </div>
 
               <div>
-                <label className="text-[#73808b] block mb-1">Model / Product Number</label>
+                <label className="text-slate-400 block mb-1">Model / Product Number</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. R245-080Q27"
                   value={newTool.model_number}
                   onChange={(e) => setNewTool({...newTool, model_number: e.target.value})}
-                  className="w-full bg-[#0d1117] border border-[#202a33] rounded p-2 text-[#f4f5f3]"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-white"
                 />
               </div>
 
               <div>
-                <label className="text-[#73808b] block mb-1">Diameter (mm)</label>
+                <label className="text-slate-400 block mb-1">Diameter (mm)</label>
                 <input
                   type="number"
                   step="0.1"
                   value={newTool.diameter_mm}
                   onChange={(e) => setNewTool({...newTool, diameter_mm: parseFloat(e.target.value) || 0})}
-                  className="w-full bg-[#0d1117] border border-[#202a33] rounded p-2 text-[#f4f5f3]"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-white"
                 />
               </div>
 
               <div>
-                <label className="text-[#73808b] block mb-1">Substrate Material</label>
+                <label className="text-slate-400 block mb-1">Substrate Material</label>
                 <select
                   value={newTool.tool_material}
                   onChange={(e) => setNewTool({...newTool, tool_material: e.target.value})}
-                  className="w-full bg-[#0d1117] border border-[#202a33] rounded p-2 text-[#f4f5f3]"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-white"
                 >
                   <option value="Solid Carbide">Solid Carbide</option>
                   <option value="HSS">HSS</option>
@@ -383,20 +383,20 @@ export default function ToolCataloguePage() {
               </div>
 
               <div>
-                <label className="text-[#73808b] block mb-1">Coating</label>
+                <label className="text-slate-400 block mb-1">Coating</label>
                 <input
                   type="text"
                   placeholder="e.g. TiAlN, DLC"
                   value={newTool.coating}
                   onChange={(e) => setNewTool({...newTool, coating: e.target.value})}
-                  className="w-full bg-[#0d1117] border border-[#202a33] rounded p-2 text-[#f4f5f3]"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-white"
                 />
               </div>
             </div>
 
             <button
               type="submit"
-              className="w-full py-2.5 rounded bg-[#e87524] hover:bg-[#d6671a] text-white font-mono text-xs font-semibold"
+              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-mono text-xs font-semibold shadow-md shadow-cyan-600/30 cursor-pointer transition-all"
             >
               Save to Database
             </button>
@@ -406,4 +406,3 @@ export default function ToolCataloguePage() {
     </div>
   );
 }
-

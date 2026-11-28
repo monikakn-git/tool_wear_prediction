@@ -43,15 +43,15 @@ export default function ToolIdentificationPage({ setActiveTab, setSelectedTool }
   return (
     <div className="space-y-8 animate-fadeIn">
       {/* Header */}
-      <div className="border-b border-[#202a33] pb-6">
-        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#e87524]/10 border border-[#e87524]/30 text-[#e87524] font-mono text-xs mb-2">
-          <span className="w-2 h-2 rounded-full bg-[#e87524] animate-pulse"></span>
+      <div className="border-b border-slate-800 pb-6">
+        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs mb-2">
+          <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
           MODULE 1 · COMPUTER VISION & OCR
         </div>
-        <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-[#f4f5f3]">
+        <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-white">
           AI-Based Tool Identification & Markings Reader
         </h1>
-        <p className="text-sm text-[#73808b] font-mono mt-1">
+        <p className="text-sm text-slate-400 font-mono mt-1">
           Upload cutting tool photographs to classify geometry, read laser markings, and query catalogue specifications
         </p>
       </div>
@@ -59,14 +59,14 @@ export default function ToolIdentificationPage({ setActiveTab, setSelectedTool }
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Upload & Preview Column */}
         <div className="lg:col-span-5 space-y-4">
-          <div className="bg-[#151b22] border border-[#202a33] rounded-lg p-5">
-            <h2 className="font-semibold text-sm text-[#f4f5f3] mb-3 flex items-center gap-2">
-              <Upload className="w-4 h-4 text-[#e87524]" />
+          <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-5">
+            <h2 className="font-semibold text-sm text-white mb-3 flex items-center gap-2">
+              <Upload className="w-4 h-4 text-cyan-400" />
               Tool Image Acquisition
             </h2>
 
             {/* Dropzone */}
-            <label className="border-2 border-dashed border-[#202a33] hover:border-[#e87524]/60 rounded-lg p-6 flex flex-col items-center justify-center cursor-pointer transition-colors bg-[#0d1117] min-h-[220px]">
+            <label className="border-2 border-dashed border-slate-800 hover:border-cyan-500/60 rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer transition-colors bg-slate-950/80 min-h-[220px]">
               <input 
                 type="file" 
                 accept="image/*" 
@@ -74,7 +74,7 @@ export default function ToolIdentificationPage({ setActiveTab, setSelectedTool }
                 className="hidden" 
               />
               {previewUrl ? (
-                <div className="relative w-full h-48 flex items-center justify-center overflow-hidden rounded">
+                <div className="relative w-full h-48 flex items-center justify-center overflow-hidden rounded-lg">
                   <img 
                     src={previewUrl} 
                     alt="Cutting tool preview" 
@@ -83,13 +83,13 @@ export default function ToolIdentificationPage({ setActiveTab, setSelectedTool }
                 </div>
               ) : (
                 <div className="text-center space-y-2">
-                  <div className="w-12 h-12 rounded-full bg-[#202a33] flex items-center justify-center mx-auto text-[#73808b]">
+                  <div className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center mx-auto text-slate-400">
                     <Upload className="w-6 h-6" />
                   </div>
-                  <div className="text-xs text-[#f4f5f3] font-mono font-medium">
+                  <div className="text-xs text-white font-mono font-medium">
                     Click or Drag Cutting Tool Photograph
                   </div>
-                  <div className="text-[11px] text-[#73808b] font-mono">
+                  <div className="text-[11px] text-slate-400 font-mono">
                     Supports JPG, PNG, WEBP (Max 20MB)
                   </div>
                 </div>
@@ -99,10 +99,10 @@ export default function ToolIdentificationPage({ setActiveTab, setSelectedTool }
             <button
               onClick={handleIdentify}
               disabled={!selectedFile || loading}
-              className={`w-full mt-4 flex items-center justify-center gap-2 py-2.5 px-4 rounded text-xs font-mono font-semibold transition-all ${
+              className={`w-full mt-4 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-mono font-semibold transition-all ${
                 selectedFile && !loading
-                  ? 'bg-[#e87524] hover:bg-[#d6671a] text-white shadow-lg shadow-[#e87524]/20 cursor-pointer'
-                  : 'bg-[#202a33] text-[#73808b] cursor-not-allowed'
+                  ? 'bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white shadow-lg shadow-cyan-600/25 cursor-pointer'
+                  : 'bg-slate-800 text-slate-500 cursor-not-allowed'
               }`}
             >
               {loading ? (
@@ -119,7 +119,7 @@ export default function ToolIdentificationPage({ setActiveTab, setSelectedTool }
             </button>
 
             {error && (
-              <div className="mt-3 p-3 bg-red-500/10 border border-red-500/30 rounded text-xs text-red-400 font-mono flex items-start gap-2">
+              <div className="mt-3 p-3 bg-red-500/10 border border-red-500/30 rounded-lg text-xs text-red-400 font-mono flex items-start gap-2">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
@@ -127,12 +127,12 @@ export default function ToolIdentificationPage({ setActiveTab, setSelectedTool }
           </div>
 
           {/* Academic Transparency Note */}
-          <div className="p-4 bg-[#151b22] border border-[#202a33] rounded-lg text-xs font-mono text-[#73808b] space-y-1.5">
-            <div className="flex items-center gap-1.5 text-amber-400 font-semibold">
+          <div className="p-4 bg-slate-900/60 border border-slate-800 rounded-xl text-xs font-mono text-slate-400 space-y-1.5">
+            <div className="flex items-center gap-1.5 text-cyan-400 font-semibold">
               <HelpCircle className="w-3.5 h-3.5" />
               Engineering Integrity Notice
             </div>
-            <p className="leading-relaxed">
+            <p className="leading-relaxed text-slate-400">
               Standard photographs do not contain scale calibration or metallurgical data. The AI engine classifies generic tool geometry and reads visible markings. Always confirm identified dimensions before high-speed CNC execution.
             </p>
           </div>
@@ -143,10 +143,10 @@ export default function ToolIdentificationPage({ setActiveTab, setSelectedTool }
           {result ? (
             <div className="space-y-6">
               {/* Classification Card */}
-              <div className="bg-[#151b22] border border-[#202a33] rounded-lg p-5">
-                <div className="flex items-center justify-between pb-3 border-b border-[#202a33]">
-                  <h3 className="font-semibold text-[#f4f5f3] flex items-center gap-2">
-                    <Cpu className="w-4 h-4 text-[#e87524]" />
+              <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-5">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+                  <h3 className="font-semibold text-white flex items-center gap-2">
+                    <Cpu className="w-4 h-4 text-cyan-400" />
                     Geometry & Category Prediction
                   </h3>
                   <span className={`px-2 py-0.5 rounded font-mono text-xs ${
@@ -160,15 +160,15 @@ export default function ToolIdentificationPage({ setActiveTab, setSelectedTool }
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
                   <div>
-                    <span className="text-xs font-mono text-[#73808b]">Identified Category</span>
-                    <div className="text-xl font-bold text-[#f4f5f3] font-mono mt-0.5">
+                    <span className="text-xs font-mono text-slate-400">Identified Category</span>
+                    <div className="text-xl font-bold text-white font-mono mt-0.5">
                       {result.classification?.category || 'Unknown Tool'}
                     </div>
                   </div>
 
                   <div>
-                    <span className="text-xs font-mono text-[#73808b]">Inference Engine</span>
-                    <div className="text-sm font-mono text-[#73808b] mt-1">
+                    <span className="text-xs font-mono text-slate-400">Inference Engine</span>
+                    <div className="text-sm font-mono text-slate-400 mt-1">
                       {result.classification?.model_available 
                         ? 'Gradient Boosting Vision Classifier' 
                         : 'Morphological & Feature Heuristic Engine'}
@@ -178,13 +178,13 @@ export default function ToolIdentificationPage({ setActiveTab, setSelectedTool }
 
                 {/* Top 3 Predictions if available */}
                 {result.classification?.top_3_predictions && (
-                  <div className="mt-4 pt-4 border-t border-[#202a33]">
-                    <span className="text-xs font-mono text-[#73808b] block mb-2">Class Probability Distribution:</span>
+                  <div className="mt-4 pt-4 border-t border-slate-800">
+                    <span className="text-xs font-mono text-slate-400 block mb-2">Class Probability Distribution:</span>
                     <div className="space-y-1.5">
                       {result.classification.top_3_predictions.map((p, idx) => (
                         <div key={idx} className="flex items-center justify-between text-xs font-mono">
-                          <span className="text-[#f4f5f3]">{p.category}</span>
-                          <span className="text-[#e87524]">{(p.probability * 100).toFixed(1)}%</span>
+                          <span className="text-white">{p.category}</span>
+                          <span className="text-cyan-400">{(p.probability * 100).toFixed(1)}%</span>
                         </div>
                       ))}
                     </div>
@@ -193,31 +193,31 @@ export default function ToolIdentificationPage({ setActiveTab, setSelectedTool }
               </div>
 
               {/* OCR Reader Card */}
-              <div className="bg-[#151b22] border border-[#202a33] rounded-lg p-5">
-                <h3 className="font-semibold text-[#f4f5f3] mb-4 flex items-center gap-2">
+              <div className="bg-slate-900/70 border border-slate-800 rounded-xl p-5">
+                <h3 className="font-semibold text-white mb-4 flex items-center gap-2">
                   <FileText className="w-4 h-4 text-cyan-400" />
                   Optical Character Recognition (OCR Markings)
                 </h3>
 
                 <div className="space-y-3 font-mono text-xs">
-                  <div className="p-3 bg-[#0d1117] border border-[#202a33] rounded">
-                    <span className="text-[#73808b] block mb-1">Manufacturer Markings Detected:</span>
-                    <span className="text-[#f4f5f3] font-semibold text-sm">
+                  <div className="p-3 bg-slate-950/80 border border-slate-800 rounded-lg">
+                    <span className="text-slate-400 block mb-1">Manufacturer Markings Detected:</span>
+                    <span className="text-white font-semibold text-sm">
                       {result.ocr_results?.manufacturer?.best_match || 'No explicit manufacturer logo detected'}
                     </span>
                   </div>
 
-                  <div className="p-3 bg-[#0d1117] border border-[#202a33] rounded">
-                    <span className="text-[#73808b] block mb-1">Product / Insert Designation Code:</span>
+                  <div className="p-3 bg-slate-950/80 border border-slate-800 rounded-lg">
+                    <span className="text-slate-400 block mb-1">Product / Insert Designation Code:</span>
                     <span className="text-cyan-400 font-semibold">
                       {result.ocr_results?.product_codes?.best_match || 'No alphanumeric product code detected'}
                     </span>
                   </div>
 
                   {result.ocr_results?.raw_text && (
-                    <div className="p-3 bg-[#0d1117] border border-[#202a33] rounded">
-                      <span className="text-[#73808b] block mb-1">Raw Extracted Text:</span>
-                      <p className="text-[#73808b] text-[11px] whitespace-pre-wrap">
+                    <div className="p-3 bg-slate-950/80 border border-slate-800 rounded-lg">
+                      <span className="text-slate-400 block mb-1">Raw Extracted Text:</span>
+                      <p className="text-slate-400 text-[11px] whitespace-pre-wrap">
                         {result.ocr_results.raw_text.trim() || 'None'}
                       </p>
                     </div>
@@ -229,7 +229,7 @@ export default function ToolIdentificationPage({ setActiveTab, setSelectedTool }
               <div className="flex flex-wrap gap-3 pt-2">
                 <button
                   onClick={() => setActiveTab('inspection')}
-                  className="flex items-center gap-2 px-4 py-2.5 rounded bg-[#151b22] hover:bg-[#202a33] border border-emerald-500/40 text-emerald-400 font-mono text-xs font-semibold cursor-pointer transition-colors"
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-emerald-500/40 text-emerald-400 font-mono text-xs font-semibold cursor-pointer transition-colors"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   Proceed to Visual Defect Inspection
@@ -238,7 +238,7 @@ export default function ToolIdentificationPage({ setActiveTab, setSelectedTool }
 
                 <button
                   onClick={() => setActiveTab('recommendation')}
-                  className="flex items-center gap-2 px-4 py-2.5 rounded bg-[#151b22] hover:bg-[#202a33] border border-purple-500/40 text-purple-400 font-mono text-xs font-semibold cursor-pointer transition-colors"
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-purple-500/40 text-purple-400 font-mono text-xs font-semibold cursor-pointer transition-colors"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   Check Operation Suitability
@@ -247,12 +247,12 @@ export default function ToolIdentificationPage({ setActiveTab, setSelectedTool }
               </div>
             </div>
           ) : (
-            <div className="bg-[#151b22] border border-[#202a33] rounded-lg p-12 text-center flex flex-col items-center justify-center space-y-3">
-              <div className="w-12 h-12 rounded-full bg-[#202a33] flex items-center justify-center text-[#73808b]">
+            <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-12 text-center flex flex-col items-center justify-center space-y-3">
+              <div className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400">
                 <Eye className="w-6 h-6" />
               </div>
-              <h3 className="font-semibold text-[#f4f5f3]">No Analysis Executed Yet</h3>
-              <p className="text-xs text-[#73808b] font-mono max-w-sm">
+              <h3 className="font-semibold text-white">No Analysis Executed Yet</h3>
+              <p className="text-xs text-slate-400 font-mono max-w-sm">
                 Acquire or upload a cutting tool image on the left panel to begin category classification and OCR markings extraction.
               </p>
             </div>
@@ -262,4 +262,3 @@ export default function ToolIdentificationPage({ setActiveTab, setSelectedTool }
     </div>
   );
 }
-
