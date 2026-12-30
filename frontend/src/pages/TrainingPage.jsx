@@ -7,6 +7,7 @@ import {
   Sliders, 
   TrendingDown, 
   Layers, 
+  ArrowRight,
   AlertCircle,
   Save,
   Clock,
@@ -78,6 +79,12 @@ export default function TrainingPage({ onTrainingSuccess }) {
   };
 
   const lossCurve = trainingResult?.epoch_loss_curve || [];
+  const savedArchitecture = trainingResult?.architecture_summary;
+  const savedHiddenLayers = savedArchitecture?.hidden_layers;
+  const displayedLayers = Array.isArray(savedHiddenLayers) && savedHiddenLayers.length
+    ? savedHiddenLayers
+    : hiddenLayers;
+  const isSavedArchitecture = Array.isArray(savedHiddenLayers) && savedHiddenLayers.length > 0;
 
   return (
     <div className="space-y-8 animate-fadeIn">
@@ -252,6 +259,48 @@ export default function TrainingPage({ onTrainingSuccess }) {
 
         {/* Right Panel: Loss Convergence Curves & Details */}
         <div className="lg:col-span-7 space-y-6">
+          <section className="rounded-xl border border-[#202a33] bg-[#151b22] p-6">
+            <div className="flex flex-col gap-2 border-b border-[#202a33] pb-4 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 className="flex items-center gap-2 text-base font-semibold text-[#f4f5f3]">
+                  <Layers className="h-4 w-4 text-[#e87524]" />
+                  Network architecture
+                </h3>
+                <p className="mt-1 text-xs text-[#73808b]">
+                  {isSavedArchitecture
+                    ? 'Architecture recorded for the saved model.'
+                    : 'Preview of the current configuration; not a trained model.'}
+                </p>
+              </div>
+              {isSavedArchitecture && savedArchitecture.total_trainable_parameters != null && (
+                <span className="font-mono text-xs text-[#aeb9c2]">
+                  {Number(savedArchitecture.total_trainable_parameters).toLocaleString()} parameters
+                </span>
+              )}
+            </div>
+
+            <div className="mt-5 flex min-w-0 items-stretch gap-2 overflow-x-auto pb-2">
+              <ArchitectureStage
+                label="Input"
+                detail={savedArchitecture?.input_features
+                  ? `${savedArchitecture.input_features} features`
+                  : 'Feature vector'}
+              />
+              {displayedLayers.map((units, index) => (
+                <React.Fragment key={`hidden-${index}`}>
+                  <ArrowRight className="mt-7 h-4 w-4 shrink-0 text-[#52616d]" aria-hidden="true" />
+                  <ArchitectureStage
+                    label={`Hidden ${index + 1}`}
+                    detail={`${units} neurons · ${savedArchitecture?.layers?.[index]?.activation || activation}`}
+                    highlighted
+                  />
+                </React.Fragment>
+              ))}
+              <ArrowRight className="mt-7 h-4 w-4 shrink-0 text-[#52616d]" aria-hidden="true" />
+              <ArchitectureStage label="Output" detail="1 value · VB (mm)" />
+            </div>
+          </section>
+
           {trainingResult ? (
             <div className="p-6 rounded-xl bg-[#151b22] border border-[#202a33] space-y-4">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-[#202a33] pb-3">
@@ -358,6 +407,19 @@ export default function TrainingPage({ onTrainingSuccess }) {
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+function ArchitectureStage({ label, detail, highlighted = false }) {
+  return (
+    <div className={`w-32 shrink-0 rounded-lg border p-3 ${
+      highlighted
+        ? 'border-[#e87524]/35 bg-[#e87524]/[0.07]'
+        : 'border-[#202a33] bg-[#0d1117]'
+    }`}>
+      <p className="text-[10px] font-medium uppercase tracking-wide text-[#73808b]">{label}</p>
+      <p className="mt-2 text-xs font-semibold text-[#f4f5f3]">{detail}</p>
     </div>
   );
 }

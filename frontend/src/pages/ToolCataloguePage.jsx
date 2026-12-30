@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  Search, Filter, Plus, Wrench, Layers, ExternalLink, 
-  Trash2, Info, CheckCircle2, AlertCircle, X, RefreshCw
+  Search, Plus, Wrench, Info, X, RefreshCw, SlidersHorizontal
 } from 'lucide-react';
 import { api } from '../services/api';
 
@@ -95,127 +94,145 @@ export default function ToolCataloguePage() {
   };
 
   return (
-    <div className="space-y-8 animate-fadeIn">
+    <div className="space-y-7 animate-fadeIn">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-800 pb-6">
+      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
         <div>
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs mb-2">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-            MODULE 1 & 4 · PHYSICAL INVENTORY
+          <div className="inline-flex items-center gap-2 text-sky-300 text-xs font-semibold tracking-[0.12em] uppercase mb-3">
+            <Wrench className="w-4 h-4" />
+            Engineering library
           </div>
-          <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-white">
-            Cutting Tool Catalogue & Engineering Specifications
+          <h1 className="text-3xl lg:text-[2.1rem] leading-tight font-semibold tracking-tight text-slate-50">
+            Tool catalogue
           </h1>
-          <p className="text-sm text-slate-400 font-mono mt-1">
-            Browse verified cutting tool geometries, manufacturer tolerances, and operational speed/feed boundaries
+          <p className="text-sm lg:text-[15px] leading-relaxed text-slate-400 mt-2 max-w-3xl">
+            Browse cutting tool geometries, material compatibility, and recommended operating ranges.
           </p>
         </div>
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="self-start md:self-auto flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-mono text-xs font-semibold shadow-lg shadow-cyan-600/25 cursor-pointer transition-all"
+          className="self-start md:self-auto flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-semibold shadow-lg shadow-sky-950/30 cursor-pointer transition-colors"
         >
           <Plus className="w-4 h-4" />
-          Register New Tool
+          Add tool
         </button>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row gap-3">
-        <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+      <div className="rounded-2xl border border-slate-800/90 bg-slate-900/45 p-3 sm:p-4">
+        <div className="flex flex-col lg:flex-row lg:items-center gap-3">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search by model, manufacturer, category..."
             value={searchQuery}
             onChange={handleSearch}
-            className="w-full bg-slate-900/80 border border-slate-700 rounded-xl pl-10 pr-4 py-2 text-xs text-white font-mono placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+              className="w-full bg-[#0b111c] border border-slate-800 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500/60 transition-colors"
           />
+          </div>
+
+          <div className="flex items-center gap-2">
+            <SlidersHorizontal className="hidden sm:block w-4 h-4 text-slate-500" />
+            <select
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+              className="min-w-0 flex-1 lg:flex-none bg-[#0b111c] border border-slate-800 rounded-xl px-3.5 py-3 text-sm text-slate-200 focus:outline-none focus:border-sky-500/60 cursor-pointer"
+            >
+              <option value="">All categories</option>
+              {Object.keys(categories).map((cat) => (
+                <option key={cat} value={cat}>{cat}</option>
+              ))}
+            </select>
+
+            <select
+              value={selectedMaterial}
+              onChange={(e) => setSelectedMaterial(e.target.value)}
+              className="min-w-0 flex-1 lg:flex-none bg-[#0b111c] border border-slate-800 rounded-xl px-3.5 py-3 text-sm text-slate-200 focus:outline-none focus:border-sky-500/60 cursor-pointer"
+            >
+              <option value="">All substrates</option>
+              <option value="Solid Carbide">Solid Carbide</option>
+              <option value="HSS">HSS</option>
+              <option value="Tungsten Carbide">Tungsten Carbide</option>
+              <option value="Ceramic">Ceramic</option>
+              <option value="CBN">CBN</option>
+              <option value="PCD">PCD</option>
+            </select>
+          </div>
         </div>
-
-        <select
-          value={selectedCategory}
-          onChange={(e) => setSelectedCategory(e.target.value)}
-          className="bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-cyan-400 cursor-pointer"
-        >
-          <option value="">All Categories</option>
-          {Object.keys(categories).map((cat) => (
-            <option key={cat} value={cat}>{cat}</option>
-          ))}
-        </select>
-
-        <select
-          value={selectedMaterial}
-          onChange={(e) => setSelectedMaterial(e.target.value)}
-          className="bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-cyan-400 cursor-pointer"
-        >
-          <option value="">All Substrates</option>
-          <option value="Solid Carbide">Solid Carbide</option>
-          <option value="HSS">HSS</option>
-          <option value="Tungsten Carbide">Tungsten Carbide</option>
-          <option value="Ceramic">Ceramic</option>
-          <option value="CBN">CBN</option>
-          <option value="PCD">PCD</option>
-        </select>
+        <div className="flex items-center justify-between gap-3 mt-3 px-1 text-xs text-slate-500">
+          <span>Tool specifications</span>
+          <span><span className="text-slate-300 font-medium">{tools.length}</span> {tools.length === 1 ? 'tool' : 'tools'}</span>
+        </div>
       </div>
 
       {/* Tools Grid */}
       {loading ? (
-        <div className="flex items-center justify-center p-16 text-slate-400 font-mono text-xs">
-          <RefreshCw className="w-5 h-5 animate-spin mr-2 text-cyan-400" />
-          Loading cutting tool specifications...
+        <div className="flex items-center justify-center p-16 text-slate-400 text-sm">
+          <RefreshCw className="w-5 h-5 animate-spin mr-2 text-sky-400" />
+          Loading tool specifications...
+        </div>
+      ) : tools.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/30 px-6 py-16 text-center">
+          <div className="mx-auto mb-4 w-11 h-11 rounded-xl bg-slate-800/80 flex items-center justify-center">
+            <Search className="w-5 h-5 text-slate-400" />
+          </div>
+          <h2 className="text-base font-semibold text-slate-200">No matching tools</h2>
+          <p className="mt-1 text-sm text-slate-500">Try another search term or adjust the selected filters.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
           {tools.map((t) => (
             <div 
               key={t.id} 
-              className="bg-slate-900/70 border border-slate-800 hover:border-cyan-500/40 rounded-xl p-5 flex flex-col justify-between transition-all backdrop-blur-md"
+              className="group bg-[#101827]/90 border border-slate-800/90 hover:border-slate-600 rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/20"
             >
               <div>
-                <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
-                  <span className="px-2 py-0.5 rounded bg-slate-950/80 border border-slate-700 text-cyan-400 font-semibold">
+                <div className="flex items-center justify-between text-xs text-slate-500 mb-4">
+                  <span className="px-2.5 py-1 rounded-md bg-sky-400/10 border border-sky-300/15 text-sky-200 font-medium">
                     {t.category}
                   </span>
-                  <span>#{t.id}</span>
+                  <span className="text-slate-600">ID {t.id}</span>
                 </div>
 
-                <h3 className="font-bold text-base text-white tracking-tight">
-                  {t.manufacturer} · <span className="font-mono text-sm text-slate-300">{t.model_number || 'Standard Series'}</span>
+                <h3 className="font-semibold text-[17px] text-slate-100 tracking-tight leading-snug">
+                  {t.manufacturer}
                 </h3>
+                <p className="mt-1 text-sm text-slate-400">{t.model_number || 'Standard series'}</p>
 
-                <div className="mt-3 grid grid-cols-2 gap-2 text-xs font-mono">
-                  <div className="p-2 rounded-lg bg-slate-950/70 border border-slate-800">
-                    <span className="text-slate-500 block text-[10px]">Diameter</span>
-                    <span className="text-white font-semibold">{t.diameter_mm ? `${t.diameter_mm} mm` : 'N/A'}</span>
+                <div className="mt-5 grid grid-cols-2 gap-2.5">
+                  <div className="p-3 rounded-xl bg-[#0b111c]/80 border border-slate-800/80">
+                    <span className="text-slate-500 block text-[11px] mb-1">Diameter</span>
+                    <span className="text-slate-100 text-sm font-medium">{t.diameter_mm ? `${t.diameter_mm} mm` : 'N/A'}</span>
                   </div>
-                  <div className="p-2 rounded-lg bg-slate-950/70 border border-slate-800">
-                    <span className="text-slate-500 block text-[10px]">Substrate</span>
-                    <span className="text-white truncate font-semibold">{t.tool_material}</span>
+                  <div className="p-3 rounded-xl bg-[#0b111c]/80 border border-slate-800/80">
+                    <span className="text-slate-500 block text-[11px] mb-1">Substrate</span>
+                    <span className="text-slate-100 text-sm font-medium truncate block">{t.tool_material}</span>
                   </div>
-                  <div className="p-2 rounded-lg bg-slate-950/70 border border-slate-800">
-                    <span className="text-slate-500 block text-[10px]">Coating</span>
-                    <span className="text-cyan-400 font-semibold">{t.coating}</span>
+                  <div className="p-3 rounded-xl bg-[#0b111c]/80 border border-slate-800/80">
+                    <span className="text-slate-500 block text-[11px] mb-1">Coating</span>
+                    <span className="text-sky-300 text-sm font-medium">{t.coating || 'Unspecified'}</span>
                   </div>
-                  <div className="p-2 rounded-lg bg-slate-950/70 border border-slate-800">
-                    <span className="text-slate-500 block text-[10px]">Flute Count</span>
-                    <span className="text-white font-semibold">{t.num_flutes ? `${t.num_flutes}Z` : '0 (Insert)'}</span>
+                  <div className="p-3 rounded-xl bg-[#0b111c]/80 border border-slate-800/80">
+                    <span className="text-slate-500 block text-[11px] mb-1">Flute count</span>
+                    <span className="text-slate-100 text-sm font-medium">{t.num_flutes ? `${t.num_flutes} flutes` : 'Insert tool'}</span>
                   </div>
                 </div>
 
-                <div className="mt-3 text-xs font-mono text-slate-400">
-                  <span>Rec. Speed: </span>
-                  <span className="text-white">{t.speed_range_min} - {t.speed_range_max} m/min</span>
+                <div className="mt-4 flex items-center justify-between gap-3 text-sm">
+                  <span className="text-slate-500">Recommended cutting speed</span>
+                  <span className="text-slate-200 font-medium whitespace-nowrap">{t.speed_range_min}–{t.speed_range_max} <span className="text-slate-500">m/min</span></span>
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+              <div className="mt-5 pt-4 border-t border-slate-800/80">
                 <button
                   onClick={() => handleViewDetail(t.id)}
-                  className="text-xs font-mono text-cyan-400 hover:text-cyan-300 flex items-center gap-1 cursor-pointer transition-colors"
+                  className="text-sm text-sky-300 hover:text-sky-200 font-medium flex items-center gap-2 cursor-pointer transition-colors"
                 >
-                  <Info className="w-3.5 h-3.5" />
-                  View Engineering Data
+                  <Info className="w-4 h-4" />
+                  View engineering details
                 </button>
               </div>
             </div>

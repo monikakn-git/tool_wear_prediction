@@ -13,10 +13,11 @@ export default function AuthPage({ onLogin }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const cleanName = isSignUp ? (fullName || 'Engineer') : (username === 'admin' ? 'Admin' : username);
     const profile = {
-      name: isSignUp ? fullName : (username === 'admin' ? 'SMARTTOOL Lead Engineer' : username),
+      name: cleanName,
       email: `${username}@smarttool.ai`,
-      role: role,
+      role: 'Admin',
       loginTime: new Date().toLocaleTimeString(),
     };
     localStorage.setItem('tool_app_user', JSON.stringify(profile));

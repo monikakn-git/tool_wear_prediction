@@ -79,10 +79,6 @@ export default function RecommendationPage() {
     <div className="space-y-8 animate-fadeIn">
       {/* Header */}
       <div className="border-b border-[#202a33] pb-6">
-        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-purple-500/10 border border-purple-500/30 text-purple-400 font-mono text-xs mb-2">
-          <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
-          MODULE 4 · DETERMINISTIC MANUFACTURING RECOMMENDATION ENGINE
-        </div>
         <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-[#f4f5f3]">
           Machining Operation Feasibility & Parameter Guidance
         </h1>

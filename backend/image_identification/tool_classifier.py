@@ -17,24 +17,17 @@ from sklearn.model_selection import cross_val_score
 import joblib
 import os
 import io
+from collections import Counter
 from pathlib import Path
 from typing import Union, Dict, Any, List, Optional
+
+from backend.tool_catalogue.knowledge_base import TOOL_CATEGORIES as TOOL_CATEGORY_DEFINITIONS
 
 # ──────────────────────────────────────────────────────────────────────
 # Constants
 # ──────────────────────────────────────────────────────────────────────
-TOOL_CATEGORIES: List[str] = [
-    "End Mill",
-    "Ball Nose End Mill",
-    "Face Milling Cutter",
-    "Twist Drill",
-    "Reamer",
-    "Turning Insert",
-    "Boring Tool",
-    "Chamfer Mill",
-    "Thread Mill",
-    "Slitting Saw",
-]
+TOOL_CATEGORIES: List[str] = list(TOOL_CATEGORY_DEFINITIONS)
+MIN_IMAGES_PER_CATEGORY = 5
 
 # Default model save location (sibling to backend/models/)
 _MODULE_DIR = Path(__file__).resolve().parent
@@ -71,6 +64,11 @@ class ToolClassifier:
             try:
                 self.model = joblib.load(model_file)
                 self.label_encoder = joblib.load(encoder_file)
+                trained_categories = set(self.label_encoder.classes_)
+                if trained_categories != set(TOOL_CATEGORIES):
+                    raise ValueError(
+                        "The saved classifier does not cover the current supported tool categories."
+                    )
                 self.model_available = True
                 print(f"[ToolClassifier] Loaded trained model from {model_file}")
             except Exception as exc:
@@ -157,10 +155,6 @@ class ToolClassifier:
         contour_count = shape_feats[4]
         circularity = shape_feats[-1] if len(shape_feats) > 8 else 0.0
 
-        # Compute dominant hue from HSV histogram peak
-        hsv = cv2.cvtColor(cv_img, cv2.COLOR_BGR2HSV)
-        dominant_hue = float(np.argmax(cv2.calcHist([hsv], [0], None, [180], [0, 180])))
-
         scores: Dict[str, float] = {cat: 0.0 for cat in TOOL_CATEGORIES}
 
         # Rule 1: Long thin cylindrical → End Mill / Drill / Reamer
@@ -199,30 +193,52 @@ class ToolClassifier:
         if 1.5 < aspect_ratio < 4.0 and circularity > 0.5:
             scores["Ball Nose End Mill"] += 0.20
 
-        # Rule 6: Metallic silver hue range
-        if 0 <= dominant_hue <= 30 or dominant_hue > 160:
-            scores["End Mill"] += 0.05
-            scores["Twist Drill"] += 0.05
+        # Rule 7: Threaded or conical hole-finishing tools
+        if aspect_ratio > 2.5 and contour_count > 6:
+            scores["Tap"] += 0.25
+        if 1.2 < aspect_ratio < 3.0 and solidity > 0.75:
+            scores["Countersink"] += 0.15
+            scores["Counterbore"] += 0.10
 
         # Rank
-        ranked = sorted(scores.items(), key=lambda x: x[1], reverse=True)
+        ranked = sorted(
+            ((category, score) for category, score in scores.items() if score > 0),
+            key=lambda item: item[1],
+            reverse=True,
+        )
+        if not ranked:
+            return {
+                "category": "Unknown",
+                "confidence": 0.0,
+                "confidence_label": "low",
+                "top_3_predictions": [],
+                "features_extracted": len(features),
+                "method": "heuristic",
+                "requires_confirmation": True,
+                "note": "No useful visual cues were found. Confirm the tool manually or provide a labeled training image.",
+            }
+
         top_score = ranked[0][1] if ranked[0][1] > 0 else 0.01
         top_3 = [
-            {"category": cat, "confidence": round(min(sc / max(top_score, 0.01), 1.0), 3)}
+            {
+                "category": cat,
+                "score": round(min(sc / max(top_score, 0.01), 1.0), 3),
+                "score_type": "relative_heuristic",
+            }
             for cat, sc in ranked[:3]
         ]
 
         return {
             "category": ranked[0][0],
-            "confidence": round(min(top_score, 0.60), 3),  # cap at 0.60 for heuristic
+            "confidence": None,
             "confidence_label": "low",
             "top_3_predictions": top_3,
             "features_extracted": len(features),
             "method": "heuristic",
+            "requires_confirmation": True,
             "note": (
-                "Classification is based on shape/colour heuristics. "
-                "Confidence is intentionally capped at 60%. "
-                "Train a model on labelled images for higher accuracy."
+                "Untrained visual heuristic only; candidate scores are not calibrated probabilities. "
+                "Confirm this result manually before using it."
             ),
         }
 
@@ -316,9 +332,15 @@ class ToolClassifier:
                 except Exception as exc:
                     print(f"[ToolClassifier] Skipping {img_file}: {exc}")
 
-        if len(X) < 5:
+        image_counts = Counter(y)
+        missing_categories = [
+            category for category in TOOL_CATEGORIES
+            if image_counts[category] < MIN_IMAGES_PER_CATEGORY
+        ]
+        if missing_categories:
             raise ValueError(
-                f"Only {len(X)} valid images found. Need at least 5 to train."
+                f"Training requires at least {MIN_IMAGES_PER_CATEGORY} valid images for every supported "
+                f"category. Missing or underrepresented categories: {', '.join(missing_categories)}."
             )
 
         X_arr = np.array(X)
@@ -337,11 +359,14 @@ class ToolClassifier:
         ])
 
         # Cross-validation
-        n_splits = min(5, len(set(y)))
-        if len(X) >= n_splits * 2:
-            cv_scores = cross_val_score(self.model, X_arr, y_enc, cv=n_splits, scoring="accuracy")
-        else:
-            cv_scores = np.array([0.0])
+        n_splits = min(5, min(image_counts.values()))
+        cv_scores = cross_val_score(
+            self.model,
+            X_arr,
+            y_enc,
+            cv=n_splits,
+            scoring="accuracy",
+        )
 
         # Full fit
         self.model.fit(X_arr, y_enc)
@@ -355,6 +380,8 @@ class ToolClassifier:
         metrics = {
             "images_used": len(X),
             "categories_found": sorted(set(y)),
+            "minimum_images_per_category": MIN_IMAGES_PER_CATEGORY,
+            "cross_validation_folds": n_splits,
             "cv_accuracy_mean": round(float(cv_scores.mean()), 4),
             "cv_accuracy_std": round(float(cv_scores.std()), 4),
             "model_saved_to": str(_DEFAULT_MODEL_PATH),
@@ -561,6 +588,8 @@ class ToolClassifier:
             "top_3_predictions": top_3,
             "features_extracted": len(features),
             "method": "model",
+            "requires_confirmation": True,
+            "note": "Confirm the suggested tool against its geometry and markings before using it for an operation.",
         }
 
 

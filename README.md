@@ -125,3 +125,19 @@ npm run dev
    - $0.20 \le V_B < 0.40$ mm: Steady-State / Progressive Wear
    - $V_B \ge 0.40$ mm: Severe Wear (Tool Replacement Threshold)
 
+## 5. Separate Image-Based Wear Model
+
+The existing NASA ANN remains a numerical model driven by machining and sensor
+features. A separate experimental MATWI image model classifies visible wear
+type and estimates MATWI's expert-assessed wear measurement in micrometres. It
+does not predict NASA `VB`, replacement decisions, operation suitability, or
+remaining cuts. MATWI's labeled images, grouped evaluation, training commands,
+license, and limitations are documented in
+[MATWI Image-Based Wear Model](documentation/matwi_image_model.md).
+
+## 6. Banner Photo Attribution
+
+The Tool CV & OCR banner uses the [CNC milling machine photo](https://commons.wikimedia.org/wiki/File:CNC_milling_machine.jpg)
+by Impressionmanufacturer, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The image is cropped and darkened for the banner.
+

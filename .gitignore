@@ -26,6 +26,7 @@ backend/uploaded_data/*.csv
 backend/models/*.joblib
 backend/models/*.json
 backend/models/*.h5
+backend/models/*.part
 
 # Generated reports (regenerated via app)
 backend/reports/*.md
@@ -39,3 +40,18 @@ backend/uploads/
 # OS
 .DS_Store
 Thumbs.db
+
+# Python virtual environment
+venv/
+**/venv/
+
+# Node modules
+node_modules/
+frontend/node_modules/
+
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.pyc

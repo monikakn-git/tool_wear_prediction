@@ -124,40 +124,17 @@ class DamageDetector:
             "corrosion_likelihood": corrosion,
         }
 
-    def _crack_detection(self, gray: np.ndarray) -> dict:
-        """Detect potential cracks using line detection."""
-        if not HAS_CV2:
-            return {"cracks_detected": 0, "crack_lines": [], "available": False}
-
-        # Edge detection with low threshold
-        edges = cv2.Canny(gray, 30, 100)
-
-        # Morphological closing to connect nearby edges
-        kernel = np.ones((3, 3), np.uint8)
-        closed = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, kernel)
-
-        # Hough line detection for linear features (potential cracks)
-        lines = cv2.HoughLinesP(closed, 1, np.pi / 180, threshold=40,
-                                minLineLength=30, maxLineGap=10)
-
-        crack_candidates = []
-        if lines is not None:
-            for line in lines:
-                x1, y1, x2, y2 = line[0]
-                length = np.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)
-                angle = np.degrees(np.arctan2(y2 - y1, x2 - x1))
-                crack_candidates.append({
-                    "length_px": round(length, 1),
-                    "angle_deg": round(angle, 1),
-                })
-
-        # Filter: only significant line features
-        significant = [c for c in crack_candidates if c["length_px"] > 50]
-
+    def _crack_detection(self) -> dict:
+        """Report that image-only crack detection is not reliable enough to automate."""
         return {
-            "cracks_detected": len(significant),
-            "crack_lines": significant[:10],  # Limit to top 10
-            "available": True,
+            "cracks_detected": None,
+            "crack_lines": [],
+            "available": False,
+            "note": (
+                "OpenCV is unavailable; verify cracks by physical inspection."
+                if not HAS_CV2 else
+                "Image edges and tool flutes cannot be reliably distinguished from cracks by this detector. Verify cracks by physical inspection."
+            ),
         }
 
     def _geometric_analysis(self, gray: np.ndarray) -> dict:
@@ -221,7 +198,7 @@ class DamageDetector:
         # Run all analysis modules
         edge = self._edge_analysis(gray)
         surface = self._surface_analysis(gray, np_img)
-        cracks = self._crack_detection(gray)
+        cracks = self._crack_detection()
         geometry = self._geometric_analysis(gray)
 
         # Compile detected issues
@@ -273,7 +250,7 @@ class DamageDetector:
             })
             severity_points += 15
 
-        if cracks.get("cracks_detected", 0) > 3:
+        if cracks.get("available") and cracks.get("cracks_detected", 0) > 3:
             issues.append({
                 "type": "Potential Crack Lines",
                 "severity": "critical",

@@ -13,7 +13,7 @@ estimator = ToolLifeEstimator()
 
 class ManualLifeInput(BaseModel):
     current_vb: float
-    runs_completed: int
+    runs_completed: Optional[int] = None
     failure_threshold: float = 0.6
     avg_op_minutes: float = 2.0
     feed_rate: Optional[float] = None

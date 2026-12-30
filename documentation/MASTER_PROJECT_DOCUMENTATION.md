@@ -194,8 +194,10 @@ $$\text{MAE} = \frac{1}{N}\sum_{i=1}^N |y_i - \hat{y}_i| \quad \text{RMSE} = \sq
 ### Module 1: AI-Based Tool Identification & Laser Markings OCR
 * **Computer Vision Classifier (`backend/image_identification/tool_classifier.py`)**:
   * Extracts 120+ morphological, HSV color histogram, and edge features from uploaded photographs.
-  * Classifies across 10 tool categories (*End Mill, Ball Nose, Face Mill, Twist Drill, Reamer, Turning Insert, Boring Tool, Chamfer Mill, Thread Mill, Slitting Saw*).
-  * Computes classification confidence scores and top-3 probability distributions.
+  * Supports 23 tool categories, including milling cutters, drills, inserts, taps, broaches, and gear hobs.
+  * Requires at least five labeled images per supported category before training and performs stratified cross-validation.
+  * Until a complete labeled image set has been trained, the application uses low-confidence visual heuristics. Their relative candidate rankings are not calibrated probabilities and must be confirmed by an operator.
+  * Catalogue reference specifications are illustrative only; confirm actual tool-maker data before machining.
 * **Tesseract Optical Character Recognition (`backend/image_identification/ocr_reader.py`)**:
   * Employs adaptive image thresholding and contrast normalization.
   * Uses regex heuristics to identify manufacturers (*Sandvik Coromant, Kennametal, Iscar, Guhring, OSG, Kyocera, etc.*) and ISO insert codes (*CNMG120408, WNMG080408*).

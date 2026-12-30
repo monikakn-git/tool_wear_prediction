@@ -24,6 +24,20 @@ class OCRReader:
         self.tesseract_available = HAS_TESSERACT
         if HAS_TESSERACT:
             try:
+                candidates = [
+                    os.environ.get("TESSERACT_CMD", ""),
+                    r"C:\Program Files\Tesseract-OCR\tesseract.exe",
+                    r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe",
+                    "tesseract",
+                ]
+                executable = next(
+                    (candidate for candidate in candidates if candidate and (
+                        candidate == "tesseract" or os.path.isfile(candidate)
+                    )),
+                    None,
+                )
+                if executable:
+                    pytesseract.pytesseract.tesseract_cmd = executable
                 pytesseract.get_tesseract_version()
             except Exception:
                 self.tesseract_available = False

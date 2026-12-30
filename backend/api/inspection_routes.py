@@ -5,6 +5,7 @@ from fastapi import APIRouter, UploadFile, File, HTTPException
 from backend.visual_inspection.damage_detector import DamageDetector
 from backend.image_identification.tool_classifier import ToolClassifier
 from backend.image_identification.ocr_reader import OCRReader
+from backend.image_identification.wear_image_model import WearImageModel
 from backend.tool_catalogue.knowledge_base import WEAR_DAMAGE_TYPES
 import os
 import uuid
@@ -14,6 +15,7 @@ router = APIRouter(prefix="/api/inspection", tags=["Inspection"])
 detector = DamageDetector()
 classifier = ToolClassifier()
 ocr = OCRReader()
+wear_model = WearImageModel()
 
 UPLOAD_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "uploads", "images")
 os.makedirs(UPLOAD_DIR, exist_ok=True)
@@ -37,6 +39,10 @@ async def analyze_condition(file: UploadFile = File(...)):
         f.write(contents)
 
     result = detector.analyze_condition(contents)
+    try:
+        result["wear_model"] = wear_model.predict(contents)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     result["image_path"] = filepath
     return result
 
@@ -48,6 +54,8 @@ async def identify_and_inspect(file: UploadFile = File(...)):
         raise HTTPException(status_code=400, detail="Uploaded file must be an image.")
 
     contents = await file.read()
+    if len(contents) > 20 * 1024 * 1024:
+        raise HTTPException(status_code=400, detail="Image must be under 20 MB.")
 
     # Save
     ext = file.filename.split(".")[-1] if "." in file.filename else "jpg"
@@ -59,12 +67,17 @@ async def identify_and_inspect(file: UploadFile = File(...)):
     classification = classifier.classify(contents)
     ocr_result = ocr.full_analysis(contents)
     condition = detector.analyze_condition(contents)
+    try:
+        wear_prediction = wear_model.predict(contents)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     return {
         "image_path": filepath,
         "identification": classification,
         "ocr": ocr_result,
         "condition": condition,
+        "wear_model": wear_prediction,
     }
 
 
@@ -89,4 +102,10 @@ def get_limitations():
             "Built-up edge and crater wear on the rake face may not be visible from a flank photograph.",
         ]
     }
+
+
+@router.get("/wear-model/status")
+def get_wear_model_status():
+    """Report whether a trained MATWI image model is installed."""
+    return wear_model.status()
 

@@ -133,6 +133,107 @@ DEFAULT_TOOLS = [
      "compatible_operations": json.dumps(["Slot Milling"]),
      "speed_range_min": 20, "speed_range_max": 80, "feed_range_min": 0.01, "feed_range_max": 0.04,
      "doc_range_min": 0.5, "doc_range_max": 30.0},
+    {"category": "Tap", "subcategory": "Machine Tap", "manufacturer": "OSG", "model_number": "EX-SFT M10x1.5",
+     "tool_material": "HSS", "coating": "TiCN", "diameter_mm": 10.0, "num_flutes": 3, "helix_angle": 0.0,
+     "shank_diameter_mm": 10.0, "overall_length_mm": 100.0, "cutting_length_mm": 24.0,
+     "compatible_materials": json.dumps(["Carbon Steel", "Alloy Steel", "Stainless Steel (Austenitic)", "Cast Iron (Gray)"]),
+     "compatible_operations": json.dumps(["Tapping"]),
+     "speed_range_min": 10, "speed_range_max": 40, "feed_range_min": 1.5, "feed_range_max": 1.5,
+     "doc_range_min": 0.0, "doc_range_max": 24.0},
+    {"category": "Countersink", "subcategory": "82 Degree", "manufacturer": "Guhring", "model_number": "G150 82D",
+     "tool_material": "Solid Carbide", "coating": "TiAlN", "diameter_mm": 16.0, "num_flutes": 6, "helix_angle": 0.0,
+     "shank_diameter_mm": 8.0, "overall_length_mm": 80.0, "cutting_length_mm": 12.0,
+     "compatible_materials": json.dumps(["Carbon Steel", "Alloy Steel", "Stainless Steel (Austenitic)", "Aluminum Alloy"]),
+     "compatible_operations": json.dumps(["Countersinking", "Chamfering"]),
+     "speed_range_min": 30, "speed_range_max": 100, "feed_range_min": 0.02, "feed_range_max": 0.08,
+     "doc_range_min": 0.1, "doc_range_max": 12.0},
+    {"category": "Counterbore", "subcategory": "Interchangeable Pilot", "manufacturer": "Kennametal", "model_number": "CBT 16",
+     "tool_material": "Tungsten Carbide", "coating": "TiN", "diameter_mm": 16.0, "num_flutes": 4, "helix_angle": 0.0,
+     "shank_diameter_mm": 12.0, "overall_length_mm": 90.0, "cutting_length_mm": 20.0,
+     "compatible_materials": json.dumps(["Carbon Steel", "Alloy Steel", "Cast Iron (Gray)", "Aluminum Alloy"]),
+     "compatible_operations": json.dumps(["Counter Boring"]),
+     "speed_range_min": 50, "speed_range_max": 180, "feed_range_min": 0.05, "feed_range_max": 0.15,
+     "doc_range_min": 0.5, "doc_range_max": 20.0},
+    {"category": "Indexable Drill", "subcategory": "Replaceable Inserts", "manufacturer": "Generic reference", "model_number": "Reference 20 mm",
+     "tool_material": "Tungsten Carbide", "coating": "TiAlN", "diameter_mm": 20.0, "num_flutes": 2, "helix_angle": 0.0,
+     "shank_diameter_mm": 20.0, "overall_length_mm": 120.0, "cutting_length_mm": 60.0,
+     "compatible_materials": json.dumps(["Carbon Steel", "Alloy Steel", "Cast Iron (Gray)"]),
+     "compatible_operations": json.dumps(["Drilling"]),
+     "speed_range_min": 60, "speed_range_max": 180, "feed_range_min": 0.08, "feed_range_max": 0.25,
+     "doc_range_min": 1.0, "doc_range_max": 60.0,
+     "restrictions": "Representative reference values only. Verify tool-maker limits, insert grade, and setup before use."},
+    {"category": "Spot Drill", "subcategory": "90 Degree", "manufacturer": "Generic reference", "model_number": "Reference 6 mm",
+     "tool_material": "Solid Carbide", "coating": "TiAlN", "diameter_mm": 6.0, "num_flutes": 2, "helix_angle": 30.0,
+     "shank_diameter_mm": 6.0, "overall_length_mm": 50.0, "cutting_length_mm": 8.0,
+     "compatible_materials": json.dumps(["Carbon Steel", "Alloy Steel", "Stainless Steel (Austenitic)", "Aluminum Alloy"]),
+     "compatible_operations": json.dumps(["Spot Drilling"]),
+     "speed_range_min": 60, "speed_range_max": 180, "feed_range_min": 0.02, "feed_range_max": 0.08,
+     "doc_range_min": 0.1, "doc_range_max": 2.0,
+     "restrictions": "Representative reference values only. Verify tool-maker limits and included angle before use."},
+    {"category": "Center Drill", "subcategory": "Combined Drill and Countersink", "manufacturer": "Generic reference", "model_number": "Reference 4 mm",
+     "tool_material": "HSS", "coating": "Uncoated", "diameter_mm": 4.0, "num_flutes": 2, "helix_angle": 0.0,
+     "shank_diameter_mm": 4.0, "overall_length_mm": 40.0, "cutting_length_mm": 8.0,
+     "compatible_materials": json.dumps(["Carbon Steel", "Alloy Steel", "Aluminum Alloy"]),
+     "compatible_operations": json.dumps(["Spot Drilling"]),
+     "speed_range_min": 20, "speed_range_max": 80, "feed_range_min": 0.01, "feed_range_max": 0.05,
+     "doc_range_min": 0.1, "doc_range_max": 1.0,
+     "restrictions": "Representative reference values only. Use only for center preparation, not deep drilling."},
+    {"category": "Shell Mill", "subcategory": "Indexable Face Mill", "manufacturer": "Generic reference", "model_number": "Reference 50 mm",
+     "tool_material": "Tungsten Carbide", "coating": "TiAlN", "diameter_mm": 50.0, "num_flutes": 5, "helix_angle": 0.0,
+     "shank_diameter_mm": 22.0, "overall_length_mm": 45.0, "cutting_length_mm": 5.0,
+     "compatible_materials": json.dumps(["Carbon Steel", "Alloy Steel", "Cast Iron (Gray)"]),
+     "compatible_operations": json.dumps(["Shell Milling", "Face Milling"]),
+     "speed_range_min": 100, "speed_range_max": 300, "feed_range_min": 0.05, "feed_range_max": 0.20,
+     "doc_range_min": 0.5, "doc_range_max": 4.0,
+     "restrictions": "Representative reference values only. Verify arbor, insert geometry, and tool-maker limits."},
+    {"category": "T-Slot Cutter", "subcategory": "Necked Slot Cutter", "manufacturer": "Generic reference", "model_number": "Reference 16 mm",
+     "tool_material": "Solid Carbide", "coating": "TiAlN", "diameter_mm": 16.0, "num_flutes": 4, "helix_angle": 0.0,
+     "shank_diameter_mm": 10.0, "overall_length_mm": 60.0, "cutting_length_mm": 4.0,
+     "compatible_materials": json.dumps(["Carbon Steel", "Alloy Steel", "Aluminum Alloy"]),
+     "compatible_operations": json.dumps(["T-Slot Milling"]),
+     "speed_range_min": 40, "speed_range_max": 120, "feed_range_min": 0.02, "feed_range_max": 0.08,
+     "doc_range_min": 0.5, "doc_range_max": 4.0,
+     "restrictions": "Representative reference values only. Mill a clearance slot first and verify neck clearance."},
+    {"category": "Dovetail Cutter", "subcategory": "60 Degree", "manufacturer": "Generic reference", "model_number": "Reference 12 mm",
+     "tool_material": "Solid Carbide", "coating": "TiAlN", "diameter_mm": 12.0, "num_flutes": 4, "helix_angle": 0.0,
+     "shank_diameter_mm": 8.0, "overall_length_mm": 55.0, "cutting_length_mm": 6.0,
+     "compatible_materials": json.dumps(["Carbon Steel", "Alloy Steel", "Aluminum Alloy"]),
+     "compatible_operations": json.dumps(["Dovetail Milling"]),
+     "speed_range_min": 40, "speed_range_max": 120, "feed_range_min": 0.02, "feed_range_max": 0.08,
+     "doc_range_min": 0.5, "doc_range_max": 3.0,
+     "restrictions": "Representative reference values only. Verify cutter angle and undercut clearance."},
+    {"category": "Gear Hob", "subcategory": "Involute Hob", "manufacturer": "Generic reference", "model_number": "Reference 50 mm",
+     "tool_material": "HSS", "coating": "TiN", "diameter_mm": 50.0, "num_flutes": 12, "helix_angle": 0.0,
+     "shank_diameter_mm": 22.0, "overall_length_mm": 50.0, "cutting_length_mm": 40.0,
+     "compatible_materials": json.dumps(["Carbon Steel", "Alloy Steel"]),
+     "compatible_operations": json.dumps(["Gear Hobbing"]),
+     "speed_range_min": 20, "speed_range_max": 80, "feed_range_min": 0.5, "feed_range_max": 3.0,
+     "doc_range_min": 1.0, "doc_range_max": 20.0,
+     "restrictions": "Representative reference values only. Requires compatible module, pressure angle, and synchronized hobbing equipment."},
+    {"category": "Broach", "subcategory": "Internal Keyway Broach", "manufacturer": "Generic reference", "model_number": "Reference 8 mm",
+     "tool_material": "HSS", "coating": "Uncoated", "diameter_mm": 8.0, "num_flutes": 0, "helix_angle": 0.0,
+     "shank_diameter_mm": 8.0, "overall_length_mm": 150.0, "cutting_length_mm": 80.0,
+     "compatible_materials": json.dumps(["Carbon Steel", "Alloy Steel", "Aluminum Alloy"]),
+     "compatible_operations": json.dumps(["Broaching"]),
+     "speed_range_min": 1, "speed_range_max": 10, "feed_range_min": 0.02, "feed_range_max": 0.10,
+     "doc_range_min": 0.1, "doc_range_max": 2.0,
+     "restrictions": "Representative reference values only. Verify broach profile, starting-hole size, press capacity, and stroke."},
+    {"category": "Fly Cutter", "subcategory": "Single-Point Facing", "manufacturer": "Generic reference", "model_number": "Reference 40 mm",
+     "tool_material": "Tungsten Carbide", "coating": "Uncoated", "diameter_mm": 40.0, "num_flutes": 1, "helix_angle": 0.0,
+     "shank_diameter_mm": 12.0, "overall_length_mm": 80.0, "cutting_length_mm": 2.0,
+     "compatible_materials": json.dumps(["Carbon Steel", "Alloy Steel", "Aluminum Alloy"]),
+     "compatible_operations": json.dumps(["Fly Cutting", "Face Milling"]),
+     "speed_range_min": 50, "speed_range_max": 180, "feed_range_min": 0.02, "feed_range_max": 0.10,
+     "doc_range_min": 0.1, "doc_range_max": 2.0,
+     "restrictions": "Representative reference values only. Verify balance, workholding, and machine speed limits."},
+    {"category": "Form Tool", "subcategory": "Profile Cutting Tool", "manufacturer": "Generic reference", "model_number": "Reference 12 mm",
+     "tool_material": "HSS", "coating": "Uncoated", "diameter_mm": 12.0, "num_flutes": 1, "helix_angle": 0.0,
+     "shank_diameter_mm": 12.0, "overall_length_mm": 60.0, "cutting_length_mm": 8.0,
+     "compatible_materials": json.dumps(["Carbon Steel", "Alloy Steel", "Aluminum Alloy"]),
+     "compatible_operations": json.dumps(["Form Milling"]),
+     "speed_range_min": 20, "speed_range_max": 80, "feed_range_min": 0.02, "feed_range_max": 0.10,
+     "doc_range_min": 0.2, "doc_range_max": 2.0,
+     "restrictions": "Representative reference values only. Custom profile and cutting data must be confirmed for the actual tool."},
 ]
 
 
@@ -140,17 +241,27 @@ class ToolCatalogueService:
     """Service for managing the cutting tool catalogue."""
 
     def seed_default_tools(self):
-        """Seed the database with default tools if empty."""
+        """Insert missing reference tools without replacing user catalogue data."""
         db = SessionLocal()
         try:
-            count = db.query(CuttingTool).count()
-            if count > 0:
-                return {"message": f"Database already has {count} tools", "seeded": 0}
-            for t in DEFAULT_TOOLS:
+            existing_model_numbers = {
+                model_number for (model_number,) in
+                db.query(CuttingTool.model_number).filter(CuttingTool.model_number != "").all()
+            }
+            missing_tools = [
+                tool for tool in DEFAULT_TOOLS
+                if tool["model_number"] not in existing_model_numbers
+            ]
+            for t in missing_tools:
                 tool = CuttingTool(**t)
                 db.add(tool)
-            db.commit()
-            return {"message": f"Seeded {len(DEFAULT_TOOLS)} default tools", "seeded": len(DEFAULT_TOOLS)}
+            if missing_tools:
+                db.commit()
+            total = db.query(CuttingTool).count()
+            return {
+                "message": f"Added {len(missing_tools)} missing reference tools; {total} tools total",
+                "seeded": len(missing_tools),
+            }
         finally:
             db.close()
 

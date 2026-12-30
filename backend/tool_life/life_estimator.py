@@ -8,6 +8,7 @@ from scipy.optimize import curve_fit
 from scipy.io import loadmat
 import os
 import json
+from typing import Optional
 
 
 class ToolLifeEstimator:
@@ -338,7 +339,7 @@ class ToolLifeEstimator:
         }
 
     def predict_from_manual_input(
-        self, current_vb: float, runs_completed: int,
+        self, current_vb: float, runs_completed: Optional[int] = None,
         operating_conditions: dict = None, failure_threshold: float = 0.6
     ) -> dict:
         """

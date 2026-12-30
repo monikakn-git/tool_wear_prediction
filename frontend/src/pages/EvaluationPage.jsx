@@ -29,6 +29,7 @@ import { api } from '../services/api';
 
 export default function EvaluationPage() {
   const [evaluation, setEvaluation] = useState(null);
+  const [trainingResult, setTrainingResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState(null);
 
@@ -40,8 +41,21 @@ export default function EvaluationPage() {
     setLoading(true);
     setErrorMsg(null);
     try {
-      const data = await api.evaluateModel();
-      setEvaluation(data);
+      const [evaluationResult, trainingStatusResult] = await Promise.allSettled([
+        api.evaluateModel(),
+        api.getModelStatus(),
+      ]);
+      if (evaluationResult.status === 'rejected') {
+        throw evaluationResult.reason;
+      }
+
+      setEvaluation(evaluationResult.value);
+      if (trainingStatusResult.status === 'fulfilled') {
+        setTrainingResult(trainingStatusResult.value.result);
+      } else {
+        setTrainingResult(null);
+        setErrorMsg(`Training history unavailable: ${trainingStatusResult.reason.message}`);
+      }
     } catch (err) {
       setErrorMsg(err.message);
     } finally {
@@ -57,6 +71,23 @@ export default function EvaluationPage() {
   const residualData = evaluation?.residual_plot_data || [];
   const modelComparison = evaluation?.model_comparison || [];
   const caseGeneralization = evaluation?.case_generalization || [];
+  const epochLossCurve = evaluation?.epoch_loss_curve?.length
+    ? evaluation.epoch_loss_curve
+    : trainingResult?.epoch_loss_curve || [];
+  const bestOverallModel = modelComparison.find((model) =>
+    modelComparison.every((candidate) =>
+      model.mae <= candidate.mae
+      && model.rmse <= candidate.rmse
+      && model.r2 >= candidate.r2,
+    ),
+  );
+  const annModel = modelComparison.find((model) => model.model.includes('ANN'));
+  const meanBaseline = modelComparison.find((model) => model.model.includes('Mean Baseline'));
+  const annBeatsMeanBaseline = annModel && meanBaseline
+    ? annModel.mae <= meanBaseline.mae
+      && annModel.rmse <= meanBaseline.rmse
+      && annModel.r2 >= meanBaseline.r2
+    : false;
 
   return (
     <div className="space-y-8 animate-fadeIn">
@@ -75,7 +106,7 @@ export default function EvaluationPage() {
         <button
           onClick={fetchEvaluation}
           disabled={loading}
-          className="px-4 py-2 rounded-lg bg-[#202a33] text-[#f4f5f3] hover:bg-[#315a73]/60 border border-[#315a73]/50 text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer"
+          className="px-4 py-2 rounded-lg bg-[#202a33] text-[#f4f5f3] hover:bg-[#315a73]/60 border border-[#315a73]/50 text-sm font-semibold flex items-center gap-2 transition-all cursor-pointer"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-[#e87524]' : ''}`} />
           Re-evaluate Test Split
@@ -100,16 +131,16 @@ export default function EvaluationPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="p-5 rounded-xl bg-[#151b22] border border-[#202a33] space-y-2">
               <div className="flex justify-between items-start">
-                <span className="text-xs font-mono text-[#73808b]">MEAN ABSOLUTE ERROR (MAE)</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#202a33] text-[#e87524]">TEST SET</span>
+                <span className="text-sm font-mono text-[#73808b]">MEAN ABSOLUTE ERROR (MAE)</span>
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#202a33] text-[#e87524]">TEST SET</span>
               </div>
               <p className="text-3xl font-extrabold text-[#f4f5f3]">
                 {testMetrics.mae} <span className="text-sm font-normal text-[#73808b]">mm</span>
               </p>
-              <p className="text-xs text-[#73808b] leading-tight">
+              <p className="text-sm text-[#73808b] leading-tight">
                 Average deviation from optical microscope ground truth.
               </p>
-              <div className="pt-2 border-t border-[#202a33] flex justify-between text-[11px] font-mono text-[#73808b]">
+              <div className="pt-2 border-t border-[#202a33] flex justify-between text-xs font-mono text-[#73808b]">
                 <span>Train: {trainMetrics.mae} mm</span>
                 <span>Val: {valMetrics.mae} mm</span>
               </div>
@@ -117,16 +148,16 @@ export default function EvaluationPage() {
 
             <div className="p-5 rounded-xl bg-[#151b22] border border-[#202a33] space-y-2">
               <div className="flex justify-between items-start">
-                <span className="text-xs font-mono text-[#73808b]">ROOT MEAN SQUARED ERROR (RMSE)</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#202a33] text-[#e87524]">TEST SET</span>
+                <span className="text-sm font-mono text-[#73808b]">ROOT MEAN SQUARED ERROR (RMSE)</span>
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#202a33] text-[#e87524]">TEST SET</span>
               </div>
               <p className="text-3xl font-extrabold text-blue-400">
                 {testMetrics.rmse} <span className="text-sm font-normal text-[#73808b]">mm</span>
               </p>
-              <p className="text-xs text-[#73808b] leading-tight">
+              <p className="text-sm text-[#73808b] leading-tight">
                 Penalizes large anomalous errors across aggressive cuts.
               </p>
-              <div className="pt-2 border-t border-[#202a33] flex justify-between text-[11px] font-mono text-[#73808b]">
+              <div className="pt-2 border-t border-[#202a33] flex justify-between text-xs font-mono text-[#73808b]">
                 <span>Train: {trainMetrics.rmse} mm</span>
                 <span>Val: {valMetrics.rmse} mm</span>
               </div>
@@ -134,69 +165,163 @@ export default function EvaluationPage() {
 
             <div className="p-5 rounded-xl bg-[#151b22] border border-[#202a33] space-y-2">
               <div className="flex justify-between items-start">
-                <span className="text-xs font-mono text-[#73808b]">COEFFICIENT OF DETERMINATION (R²)</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#202a33] text-[#e87524]">TEST SET</span>
+                <span className="text-sm font-mono text-[#73808b]">COEFFICIENT OF DETERMINATION (R²)</span>
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-[#202a33] text-[#e87524]">TEST SET</span>
               </div>
               <p className="text-3xl font-extrabold text-emerald-400">
                 {testMetrics.r2}
               </p>
-              <p className="text-xs text-[#73808b] leading-tight">
+              <p className="text-sm text-[#73808b] leading-tight">
                 Proportion of wear variance explained on unseen cuts.
               </p>
-              <div className="pt-2 border-t border-[#202a33] flex justify-between text-[11px] font-mono text-[#73808b]">
+              <div className="pt-2 border-t border-[#202a33] flex justify-between text-xs font-mono text-[#73808b]">
                 <span>Train R²: {trainMetrics.r2}</span>
                 <span>Val R²: {valMetrics.r2}</span>
               </div>
             </div>
           </div>
 
+          {epochLossCurve.length > 0 && (
+            <div className="p-6 rounded-xl bg-[#151b22] border border-[#202a33] space-y-3">
+              <h3 className="text-base font-bold text-[#f4f5f3] flex items-center gap-2">
+                <TrendingUp className="w-5 h-5 text-[#e87524]" />
+                Empirical Loss History (Mean Squared Error per Epoch)
+              </h3>
+              <p className="text-sm text-[#73808b]">
+                Training and validation loss across each epoch of the saved ANN model.
+              </p>
+              <div className="h-72 w-full pt-2">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={epochLossCurve} margin={{ top: 10, right: 20, left: -10, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#202a33" />
+                    <XAxis
+                      dataKey="epoch"
+                      stroke="#73808b"
+                      tick={{ fontSize: 13 }}
+                      label={{ value: 'Epoch', position: 'insideBottomRight', offset: -5, fill: '#73808b', fontSize: 12 }}
+                    />
+                    <YAxis stroke="#73808b" tick={{ fontSize: 13 }} domain={['auto', 'auto']} />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: '#151b22',
+                        borderColor: '#315a73',
+                        fontSize: '14px',
+                        color: '#f4f5f3',
+                      }}
+                    />
+                    <Legend wrapperStyle={{ fontSize: '13px', paddingTop: '8px' }} />
+                    <Line
+                      type="monotone"
+                      dataKey="train_loss"
+                      name="Training Loss (MSE)"
+                      stroke="#e87524"
+                      strokeWidth={2}
+                      dot={false}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="val_loss"
+                      name="Validation Loss (MSE)"
+                      stroke="#38bdf8"
+                      strokeWidth={2}
+                      dot={false}
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          )}
+
           {/* Model Comparison Table */}
           <div className="p-6 rounded-xl bg-[#151b22] border border-[#202a33] space-y-4">
             <h3 className="text-base font-bold text-[#f4f5f3] flex items-center gap-2">
               <Scale className="w-5 h-5 text-[#e87524]" />
-              Comparative Benchmarking Against Baselines
+              Test-Set Model Comparison
             </h3>
-            <p className="text-xs text-[#73808b]">
-              All models evaluated on the exact same held-out test split (Cases {evaluation.test_cases_evaluated?.join(', ')}) without modification.
+            <p className="text-sm text-[#73808b]">
+              All models use the same untouched NASA test cases ({evaluation.test_cases_evaluated?.join(', ')}).
+              The mean baseline predicts the training-set average, linear regression fits a straight-line relationship,
+              and the ANN can learn nonlinear relationships.
             </p>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-xs text-left font-mono">
+              <table className="w-full text-sm text-left font-mono">
                 <thead className="text-[#73808b] uppercase bg-[#0d1117] border-b border-[#202a33]">
                   <tr>
                     <th className="px-4 py-3">Model</th>
                     <th className="px-4 py-3">Description</th>
-                    <th className="px-4 py-3">MAE (mm)</th>
-                    <th className="px-4 py-3">RMSE (mm)</th>
-                    <th className="px-4 py-3">R² Score</th>
-                    <th className="px-4 py-3">Performance Note</th>
+                    <th className="px-4 py-3">MAE (mm) ↓</th>
+                    <th className="px-4 py-3">RMSE (mm) ↓</th>
+                    <th className="px-4 py-3">R² Score ↑</th>
+                    <th className="px-4 py-3">Test Result</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#202a33]">
-                  {modelComparison.map((m, idx) => {
+                  {modelComparison.map((m) => {
                     const isAnn = m.model.includes('ANN');
+                    const isMeanBaseline = m.model.includes('Mean Baseline');
+                    const bestOnMae = modelComparison.every((candidate) => m.mae <= candidate.mae);
+                    const bestOnRmse = modelComparison.every((candidate) => m.rmse <= candidate.rmse);
+                    const bestOnR2 = modelComparison.every((candidate) => m.r2 >= candidate.r2);
+                    const bestOnAllMetrics = bestOnMae && bestOnRmse && bestOnR2;
+                    const metricLeads = [
+                      bestOnMae && 'MAE',
+                      bestOnRmse && 'RMSE',
+                      bestOnR2 && 'R²',
+                    ].filter(Boolean);
+                    const performanceNote = isMeanBaseline
+                      ? 'Reference: predicts mean training wear.'
+                      : bestOnAllMetrics
+                        ? 'Best on this test split across all three metrics.'
+                        : isAnn
+                          ? annBeatsMeanBaseline
+                            ? 'Beats the mean baseline, but is not best overall.'
+                            : 'Does not consistently beat the mean baseline.'
+                          : metricLeads.length
+                            ? `Best ${metricLeads.join(', ')} on this split.`
+                            : 'No leading metric on this split.';
                     return (
-                      <tr key={idx} className={isAnn ? 'bg-[#e87524]/10 font-semibold' : 'hover:bg-[#202a33]/40'}>
+                      <tr
+                        key={m.model}
+                        className={bestOnAllMetrics ? 'bg-emerald-500/10 font-semibold' : 'hover:bg-[#202a33]/40'}
+                      >
                         <td className="px-4 py-3 font-bold text-[#f4f5f3] flex items-center gap-2">
-                          {isAnn && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
+                          {bestOnAllMetrics && <CheckCircle2 className="w-4 h-4 text-emerald-400" />}
                           {m.model}
                         </td>
                         <td className="px-4 py-3 text-[#73808b]">{m.description}</td>
-                        <td className="px-4 py-3 text-[#f4f5f3]">{m.mae}</td>
-                        <td className="px-4 py-3 text-blue-400">{m.rmse}</td>
-                        <td className="px-4 py-3 text-emerald-400">{m.r2}</td>
-                        <td className="px-4 py-3 text-[#73808b]">
-                          {isAnn 
-                            ? 'Optimal non-linear wear capture' 
-                            : idx === 0 
-                            ? 'Zero variance explained baseline' 
-                            : 'Linear projection benchmark'}
+                        <td className={`px-4 py-3 ${bestOnMae ? 'font-semibold text-emerald-400' : 'text-[#f4f5f3]'}`}>
+                          {m.mae}
                         </td>
+                        <td className={`px-4 py-3 ${bestOnRmse ? 'font-semibold text-blue-300' : 'text-blue-400'}`}>
+                          {m.rmse}
+                        </td>
+                        <td className={`px-4 py-3 ${bestOnR2 ? 'font-semibold text-emerald-300' : 'text-emerald-400'}`}>
+                          {m.r2}
+                        </td>
+                        <td className="px-4 py-3 text-[#aeb9c2]">{performanceNote}</td>
                       </tr>
                     );
                   })}
                 </tbody>
               </table>
+            </div>
+
+            <div className="space-y-2 rounded-lg border border-[#202a33] bg-[#0d1117] p-4 text-sm text-[#aeb9c2]">
+              <p>
+                <strong className="text-[#f4f5f3]">How to read this:</strong> lower MAE and RMSE are better;
+                higher R² is better. A negative R² means the model is worse than predicting the test-set average.
+              </p>
+              <p>
+                {bestOverallModel
+                  ? `${bestOverallModel.model} leads all three metrics on this held-out split.`
+                  : 'No model leads all three metrics; the colored cells mark the leader for each metric.'}
+                {annModel && meanBaseline && (
+                  annBeatsMeanBaseline
+                    ? ' The ANN improves on the mean baseline, but does not outperform the strongest model on this split.'
+                    : ' The ANN does not improve on the mean baseline across all three metrics.'
+                )}
+              </p>
             </div>
           </div>
 
@@ -204,8 +329,8 @@ export default function EvaluationPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Actual vs Predicted Plot */}
             <div className="p-6 rounded-xl bg-[#151b22] border border-[#202a33] space-y-3">
-              <h4 className="text-sm font-bold text-[#f4f5f3]">Actual vs. Predicted Flank Wear (VB)</h4>
-              <p className="text-xs text-[#73808b]">
+              <h4 className="text-base font-bold text-[#f4f5f3]">Actual vs. Predicted Flank Wear (VB)</h4>
+              <p className="text-sm text-[#73808b]">
                 Points clustering tightly around the 45° reference line indicate accurate prediction.
               </p>
               <div className="h-64 w-full pt-2">
@@ -215,23 +340,23 @@ export default function EvaluationPage() {
                     <XAxis 
                       dataKey="index" 
                       stroke="#73808b" 
-                      tick={{ fontSize: 11 }}
-                      label={{ value: 'Test Observation #', position: 'insideBottomRight', offset: -5, fill: '#73808b', fontSize: 10 }}
+                      tick={{ fontSize: 13 }}
+                      label={{ value: 'Test Observation #', position: 'insideBottomRight', offset: -5, fill: '#73808b', fontSize: 12 }}
                     />
                     <YAxis 
                       stroke="#73808b" 
-                      tick={{ fontSize: 11 }}
+                      tick={{ fontSize: 13 }}
                       unit=" mm"
                     />
                     <Tooltip 
                       contentStyle={{ 
                         backgroundColor: '#151b22', 
                         borderColor: '#315a73',
-                        fontSize: '12px',
+                        fontSize: '14px',
                         color: '#f4f5f3' 
                       }}
                     />
-                    <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />
+                    <Legend wrapperStyle={{ fontSize: '13px', paddingTop: '8px' }} />
                     <Line 
                       type="monotone" 
                       dataKey="actual_vb" 
@@ -255,8 +380,8 @@ export default function EvaluationPage() {
 
             {/* Residuals Plot */}
             <div className="p-6 rounded-xl bg-[#151b22] border border-[#202a33] space-y-3">
-              <h4 className="text-sm font-bold text-[#f4f5f3]">Residual Dispersion (Actual - Predicted)</h4>
-              <p className="text-xs text-[#73808b]">
+              <h4 className="text-base font-bold text-[#f4f5f3]">Residual Dispersion (Actual - Predicted)</h4>
+              <p className="text-sm text-[#73808b]">
                 Residuals symmetrically distributed around zero confirm absence of systematic bias.
               </p>
               <div className="h-64 w-full pt-2">
@@ -266,18 +391,18 @@ export default function EvaluationPage() {
                     <XAxis 
                       dataKey="index" 
                       stroke="#73808b" 
-                      tick={{ fontSize: 11 }}
+                      tick={{ fontSize: 13 }}
                     />
                     <YAxis 
                       stroke="#73808b" 
-                      tick={{ fontSize: 11 }}
+                      tick={{ fontSize: 13 }}
                       unit=" mm"
                     />
                     <Tooltip 
                       contentStyle={{ 
                         backgroundColor: '#151b22', 
                         borderColor: '#315a73',
-                        fontSize: '12px',
+                        fontSize: '14px',
                         color: '#f4f5f3' 
                       }}
                       formatter={(val) => [`${val} mm`, 'Residual (Error)']}
@@ -300,11 +425,11 @@ export default function EvaluationPage() {
           {caseGeneralization.length > 0 && (
             <div className="p-6 rounded-xl bg-[#151b22] border border-[#202a33] space-y-4">
               <h3 className="text-base font-bold text-[#f4f5f3]">Unseen Case Generalization Breakdown</h3>
-              <p className="text-xs text-[#73808b]">
+              <p className="text-sm text-[#73808b]">
                 Evaluation segregated across each independent tool run held out during model fitting.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-sm">
                 {caseGeneralization.map((cg) => (
                   <div key={cg.case} className="p-3.5 rounded-lg bg-[#0d1117] border border-[#202a33] space-y-1">
                     <p className="font-bold text-[#e87524]">Case {cg.case} ({cg.samples_count} cuts)</p>

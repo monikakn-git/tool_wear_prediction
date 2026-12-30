@@ -104,10 +104,6 @@ export default function ToolLifePage() {
     <div className="space-y-8 animate-fadeIn">
       {/* Header */}
       <div className="border-b border-[#202a33] pb-6">
-        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono text-xs mb-2">
-          <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-          MODULE 3 · WEAR DEGRADATION & REMAINING CYCLES (RUL)
-        </div>
         <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-[#f4f5f3]">
           Tool Life Estimation & Degradation Modeling
         </h1>

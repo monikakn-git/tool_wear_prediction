@@ -66,6 +66,84 @@ TOOL_CATEGORIES = {
         "typical_diameters_mm": [50, 63, 80, 100, 125],
         "shape_keywords": ["thin disc", "many teeth", "narrow kerf"],
     },
+    "Tap": {
+        "description": "Threading tool that cuts internal threads in a pre-drilled hole.",
+        "typical_flutes": [3, 4],
+        "typical_diameters_mm": [3, 5, 6, 8, 10, 12, 16, 20],
+        "shape_keywords": ["cylindrical", "helical cutting flutes", "thread form"],
+    },
+    "Countersink": {
+        "description": "Conical cutting tool for creating chamfered or conical recesses around holes.",
+        "typical_flutes": [4, 6, 8],
+        "typical_diameters_mm": [6, 10, 12, 16, 20, 25],
+        "shape_keywords": ["conical", "pointed tip", "fluted taper"],
+    },
+    "Counterbore": {
+        "description": "Tool for producing a flat-bottomed cylindrical enlargement at the top of a hole.",
+        "typical_flutes": [2, 3, 4],
+        "typical_diameters_mm": [8, 10, 12, 16, 20, 25],
+        "shape_keywords": ["cylindrical", "flat end", "pilot"],
+    },
+    "Indexable Drill": {
+        "description": "Drill body with replaceable cutting inserts for productive holemaking.",
+        "typical_flutes": [2],
+        "typical_diameters_mm": [12, 16, 20, 25, 32, 40],
+        "shape_keywords": ["large cylindrical body", "replaceable inserts", "central point"],
+    },
+    "Spot Drill": {
+        "description": "Short, rigid drill for creating a starting chamfer that locates a following drill.",
+        "typical_flutes": [2],
+        "typical_diameters_mm": [3, 4, 6, 8, 10, 12],
+        "shape_keywords": ["short shank", "conical point", "two cutting edges"],
+    },
+    "Center Drill": {
+        "description": "Combined pilot drill and countersink used to prepare centers for turning.",
+        "typical_flutes": [2],
+        "typical_diameters_mm": [2, 3, 4, 5, 6, 8],
+        "shape_keywords": ["small pilot tip", "conical body", "short tool"],
+    },
+    "Shell Mill": {
+        "description": "Large face-milling cutter mounted on an arbor, commonly using replaceable inserts.",
+        "typical_flutes": [4, 6, 8, 10, 12],
+        "typical_diameters_mm": [40, 50, 63, 80, 100, 125],
+        "shape_keywords": ["large disc", "arbor bore", "replaceable inserts"],
+    },
+    "T-Slot Cutter": {
+        "description": "Necked cutter with a wider head for machining T-shaped slots.",
+        "typical_flutes": [4, 6, 8],
+        "typical_diameters_mm": [8, 10, 12, 16, 20, 25],
+        "shape_keywords": ["narrow neck", "wider cutting head", "T profile"],
+    },
+    "Dovetail Cutter": {
+        "description": "Angled cutter for producing dovetail grooves and undercuts.",
+        "typical_flutes": [4, 6],
+        "typical_diameters_mm": [6, 8, 10, 12, 16, 20],
+        "shape_keywords": ["angled flanks", "narrow shank", "dovetail profile"],
+    },
+    "Gear Hob": {
+        "description": "Worm-shaped multi-tooth cutter for generating gear teeth by hobbing.",
+        "typical_flutes": [1, 2, 3, 4],
+        "typical_diameters_mm": [40, 50, 63, 80, 100],
+        "shape_keywords": ["worm-shaped body", "helical gashes", "multiple cutting teeth"],
+    },
+    "Broach": {
+        "description": "Multi-tooth linear or rotary tool whose progressively larger teeth cut a finished profile.",
+        "typical_flutes": [0],
+        "typical_diameters_mm": [6, 10, 16, 20, 25, 32],
+        "shape_keywords": ["long body", "progressively stepped teeth", "profiled cutting edge"],
+    },
+    "Fly Cutter": {
+        "description": "Single-point milling tool that sweeps a broad surface using one cutting insert.",
+        "typical_flutes": [1],
+        "typical_diameters_mm": [25, 40, 50, 63, 80, 100],
+        "shape_keywords": ["single cutting point", "radial arm", "broad sweep"],
+    },
+    "Form Tool": {
+        "description": "Tool with a shaped cutting edge that produces a matching profile in one pass.",
+        "typical_flutes": [0, 1],
+        "typical_diameters_mm": [6, 10, 12, 16, 20, 25],
+        "shape_keywords": ["custom-shaped cutting edge", "profiled tip", "single-point or rotary body"],
+    },
 }
 
 # ── Tool Materials ───────────────────────────────────────────────────────
@@ -362,6 +440,56 @@ MACHINING_OPERATIONS = {
         "required_features": ["Point geometry", "Chip evacuation flutes"],
         "typical_tools": ["Twist Drill"],
     },
+    "Spot Drilling": {
+        "description": "Creating a short, accurate lead-in to locate a subsequent drill.",
+        "required_features": ["Short rigid body", "Centering point"],
+        "typical_tools": ["Spot Drill", "Center Drill"],
+    },
+    "T-Slot Milling": {
+        "description": "Machining the undercut portion of a T-shaped slot.",
+        "required_features": ["Neck clearance", "Wider cutting head"],
+        "typical_tools": ["T-Slot Cutter"],
+    },
+    "Dovetail Milling": {
+        "description": "Cutting angled dovetail grooves or undercuts.",
+        "required_features": ["Matching cutter angle", "Undercut clearance"],
+        "typical_tools": ["Dovetail Cutter"],
+    },
+    "Gear Hobbing": {
+        "description": "Generating gear teeth by synchronized rotation of a hob and gear blank.",
+        "required_features": ["Worm-like multi-tooth cutter", "Synchronized rotary motion"],
+        "typical_tools": ["Gear Hob"],
+    },
+    "Broaching": {
+        "description": "Producing a profile using progressively larger teeth in a linear or rotary pass.",
+        "required_features": ["Progressive tooth heights", "Rigid broaching setup"],
+        "typical_tools": ["Broach"],
+    },
+    "Form Milling": {
+        "description": "Producing a non-standard profile with a matching shaped cutting edge.",
+        "required_features": ["Profile matched to workpiece", "Rigid setup"],
+        "typical_tools": ["Form Tool"],
+    },
+    "Fly Cutting": {
+        "description": "Facing a broad surface with a single-point cutter swept around the spindle axis.",
+        "required_features": ["Single cutting point", "Adequate clearance and balance"],
+        "typical_tools": ["Fly Cutter"],
+    },
+    "Shell Milling": {
+        "description": "Face milling with an arbor-mounted cutter body, often carrying indexable inserts.",
+        "required_features": ["Arbor mount", "Face-cutting edges"],
+        "typical_tools": ["Shell Mill"],
+    },
+    "Tapping": {
+        "description": "Cutting internal threads into a previously drilled hole.",
+        "required_features": ["Thread-form cutting flutes", "Correct pitch and tolerance"],
+        "typical_tools": ["Tap"],
+    },
+    "Countersinking": {
+        "description": "Creating a conical recess for countersunk screw heads.",
+        "required_features": ["Conical cutting geometry", "Defined included angle"],
+        "typical_tools": ["Countersink", "Chamfer Mill"],
+    },
     "Reaming": {
         "description": "Finishing pre-drilled holes to tight tolerances and improved surface finish.",
         "required_features": ["Multiple margin-ground flutes", "Precise diameter"],
@@ -491,6 +619,36 @@ OPERATION_COMPATIBILITY = {
         "Face Milling": {"suitability": "unsuitable", "reason": "Not designed for face milling."},
         "Profile Milling": {"suitability": "conditional", "reason": "Can profile-cut thin sections."},
         "Drilling": {"suitability": "unsuitable", "reason": "Not a drilling tool."},
+    },
+    "Indexable Drill": {
+        "Drilling": {"suitability": "suitable", "reason": "Designed for productive holemaking within the manufacturer's diameter and depth limits."},
+    },
+    "Spot Drill": {
+        "Spot Drilling": {"suitability": "suitable", "reason": "Creates a locating chamfer before drilling; do not use as a deep-hole drill."},
+    },
+    "Center Drill": {
+        "Spot Drilling": {"suitability": "suitable", "reason": "Produces a center and short pilot for subsequent operations."},
+    },
+    "Shell Mill": {
+        "Shell Milling": {"suitability": "suitable", "reason": "Arbor-mounted cutter for face milling when holder and insert geometry are compatible."},
+    },
+    "T-Slot Cutter": {
+        "T-Slot Milling": {"suitability": "suitable", "reason": "Cuts the undercut after a matching-width slot has been prepared."},
+    },
+    "Dovetail Cutter": {
+        "Dovetail Milling": {"suitability": "suitable", "reason": "Cutter angle must match the required dovetail profile."},
+    },
+    "Gear Hob": {
+        "Gear Hobbing": {"suitability": "suitable", "reason": "Requires a compatible hobbing machine and synchronized setup."},
+    },
+    "Broach": {
+        "Broaching": {"suitability": "suitable", "reason": "Requires a rigid press or broaching machine and a pre-sized starting feature where applicable."},
+    },
+    "Fly Cutter": {
+        "Fly Cutting": {"suitability": "suitable", "reason": "Single-point facing tool; verify balance, clearance, and safe spindle limits."},
+    },
+    "Form Tool": {
+        "Form Milling": {"suitability": "suitable", "reason": "The cutting profile must match the required part geometry."},
     },
 }
 

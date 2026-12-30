@@ -261,6 +261,12 @@ export const api = {
     return res.json();
   },
 
+  async getWearModelStatus() {
+    const res = await fetch(`${BASE_URL}/inspection/wear-model/status`);
+    if (!res.ok) throw new Error('Failed to fetch MATWI wear model evaluation');
+    return res.json();
+  },
+
   // ── Tool Life Estimation ──────────────────────────────────────────────
   async getToolLifeCases() {
     const res = await fetch(`${BASE_URL}/tool-life/cases`);
